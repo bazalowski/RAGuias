@@ -3,6 +3,7 @@
 Guías interactivas en español para completar juegos al 100% en RetroAchievements.
 
 - [Pokémon Oro](pokemon-oro/): 72 logros
+- [Pokémon Rojo Fuego](pokemon-rojo-fuego/): 61 logros
 
 ## Añadir una guía
 
@@ -18,7 +19,13 @@ Guías interactivas en español para completar juegos al 100% en RetroAchievemen
 - `sw.js`: permite abrir la guía sin internet después de la primera visita.
 - `Pokemon_Oro_100.html`: la guía entera en un solo archivo, para descargar.
 
+## Qué hay en `pokemon-rojo-fuego/`
+
+Lo mismo que en Oro, con sus propios datos: 357 mapas, 452 combates con revanchas, la Torre Desafío, tiendas con precios y los 170 Pokémon que cuentan. El progreso se guarda aparte del de Oro.
+
 ## Créditos
+
+[pret/pokefirered](https://github.com/pret/pokefirered), [PokeAPI](https://github.com/PokeAPI/pokeapi), [WikiDex](https://www.wikidex.net/wiki/Islas_Sete) y la comunidad de [RetroAchievements](https://retroachievements.org/game/515), para Rojo Fuego.
 
 [pret/pokegold](https://github.com/pret/pokegold), [PokeAPI/sprites](https://github.com/PokeAPI/sprites), [mapa de Johto de SimplyBLG](https://simplyblgdev.github.io/Pokemon/Johto), [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), Bulbapedia, [Project Pokémon](https://projectpokemon.org/docs/other/generation-2-headbutt-mechanics-r100/), [RetroAchievements](https://retroachievements.org/game/576) y la checklist de tomojin.
 
