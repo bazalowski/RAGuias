@@ -344,6 +344,33 @@ window.RUTA=[
 window.CARA=[['p:258','t:may'],['t:leader_roxanne'],['t:leader_brawly','p:302'],['t:leader_wattson'],['t:leader_flannery','t:leader_norman'],['t:leader_winona','p:352'],['t:magma_leader_maxie','t:aqua_admin_m'],['t:leader_tate_and_liza','t:leader_juan'],['t:wally','t:champion_wallace'],['p:384','t:salon_maiden_anabel']];
 window.EQUIPO=[[260,'Swampert','Inicial','Surf, Earthquake, Waterfall y Dive. Gana a Roxanne, Wattson, Flannery y casi todo Magma.'],[286,'Breloom','Bosque Petalia (Shroomish)','Spore y Sky Uppercut. Para Norman y para capturar.'],[302,'Sableye','Cueva Granito','Sin debilidades en esta generación. Para Brawly y para robar objetos con Thief.'],[310,'Manectric','Ruta 110 (Electrike)','Thunderbolt. Para Winona, Juan, Wallace y el mar.'],[282,'Gardevoir','Ruta 102 (Ralts)','Psychic. Para la Liga y como líder de captura con Hypnosis.'],[373,'Salamence','Cascada Meteoro (Bagon)','Para Drake, Juan y las revanchas.'],[376,'Metagross','Casa de Steven (Beldum)','Para el Frente Batalla.'],[350,'Milotic','Feebas, Ruta 119','Para el Frente y el concurso de Belleza.'],[341,'Corphish','Ruta 117 (caña)','Con Cut y Hyper Cutter: «Iai Mon».']];
 window.TRUCOS=[
+{id:'ocultas',t:'Mecánicas ocultas para exprimir el juego',b:`<p>Comprobadas en el código del juego (desensamblado <i>pokeemerald</i>). Esmeralda tiene más que sus hermanos: aprovéchalas para la Pokédex, el Frente Batalla y los concursos.</p>
+<h3>Elegir qué sale</h3>
+<ul>
+<li><b>Synchronize</b> en el primero del equipo (aunque esté debilitado): 50% de que el salvaje tenga su misma naturaleza. Un Ralts o un Abra la tienen. Vital para el Frente Batalla y los concursos.</li>
+<li><b>Magnet Pull</b> (Magnemite): en hierba y cuevas, 50% de que salga un Pokémon de tipo Acero si en la zona hay alguno. <b>Static</b> (Electrike, Pikachu): lo mismo con Eléctrico, también haciendo Surf.</li>
+<li><b>Cute Charm</b>: dos de cada tres salvajes serán del sexo contrario al tuyo, si la especie puede.</li>
+<li><b>Intimidate o Keen Eye</b>: la mitad de los salvajes que tengan 5 niveles menos que tu primero ni aparecen.</li>
+<li><b>Hustle, Pressure o Vital Spirit</b>: la mitad de las veces el salvaje sale al nivel más alto posible de la zona.</li>
+</ul>
+<h3>Cuántos salen</h3>
+<ul>
+<li>Más: White Flute (+50%), Illuminate o Arena Trap en el primero (×2). Menos: Black Flute (−50%), Stench o White Smoke (−50%), Cleanse Tag (−33%), ir en bici (−20%).</li>
+<li><b>Truco del Repel:</b> compara con el primer Pokémon no debilitado. Pon delante uno del nivel justo para quitarte los débiles.</li>
+</ul>
+<h3>Capturar</h3>
+<ul>
+<li>Dormido o congelado ×2; quemado, envenenado o paralizado ×1,5.</li>
+<li><b>Timer Ball:</b> sube cada turno hasta ×4 al llegar a 30 turnos: la mejor para Rayquaza, Groudon y Kyogre. <b>Dive Ball</b> ×3,5 solo buceando, no haciendo Surf. <b>Nest Ball</b> mejor cuanto menor sea el nivel. <b>Net Ball</b> ×3 con Agua y Bicho. <b>Repeat Ball</b> ×3 con especies que ya tienes.</li>
+</ul>
+<h3>Pickup: Rare Candy gratis</h3>
+<ul>
+<li>Tras cada combate, cada Pokémon con <b>Pickup</b> y sin objeto tiene un 10% de recoger algo. Zigzagoon y Linoone lo tienen y salen al principio.</li>
+<li>Depende del nivel del que lo recoge. Rare Candy sale un 4% entre los niveles 21 y 40, y <b>un 10% desde el 41</b>. Desde el 81, también PP Up (4%) y un 1% de Leftovers. En 91-100, Max Elixir (4%) y un 1% de TM26 Earthquake.</li>
+<li>Lleva cinco Linoone de nivel alto sin objeto al entrenar y vacíales las manos al salir: son caramelos para los líderes de revancha y el Frente.</li>
+</ul>
+<h3>Crianza</h3>
+<ul><li>Un padre (o Ditto) con <b>Everstone</b> pasa su naturaleza a la cría la mitad de las veces. Combínalo con Synchronize para criar equipos del Frente.</li></ul>`},
 {id:'scott',t:'Los 13 encuentros con Scott',b:`<p>Dan «Teacher’s Pet» y «Reward by Reputation». Los marcados como obligatorios te salen al paso; los otros hay que buscarlos, y todos tienen fecha límite. Lista de los comentarios, cotejada con el contador del juego, que llega a 13.</p>
 <ol><li><b>Ciudad Petalia</b>, al volver de ayudar a Wally. Obligatorio.</li><li><b>Escuela de Ciudad Férrica</b>, antes de la Stone Badge.</li><li><b>Escuela de Ciudad Férrica</b>, con la Stone Badge y antes de recuperar el paquete de Devon.</li><li><b>Ciudad Portual</b>, al salir del museo. Obligatorio.</li><li><b>Carpa Batalla de Ciudad Portual</b>, después del museo.</li><li><b>Ciudad Malvalona</b>, tras vencer a Wally. Obligatorio.</li><li><b>Carpa Batalla de Pueblo Verdegal</b>, con la Dynamo Badge y antes de cruzar la Senda Ígnea.</li><li><b>Carpa Batalla de Pueblo Pardal</b>, antes de que Magma se lleve el meteorito en la Cascada Meteoro.</li><li><b>Ruta 119</b>, tras vencer al rival. Obligatorio.</li><li><b>Llamada</b> al salir de Ciudad Arborada con la Feather Badge. Obligatorio.</li><li><b>Motel de Ciudad Calagua</b>, antes de que Aqua robe el submarino.</li><li><b>Ciudad Algaria</b>, fuera del Centro Espacial, antes de vencer a Maxie y Tabitha.</li><li><b>Centro Pokémon de la Liga</b>, en Ciudad Colosalia, antes del Alto Mando.</li></ol><p>Guarda una copia de la partida antes de cada fecha límite. Es el consejo que más se repite.</p>`},
 {id:'feebas',t:'Feebas y Milotic',b:`<p>Feebas solo pica en <b>6 casillas</b> de agua de la Ruta 119, elegidas al azar según la frase de moda de Pueblo Azuliza. En ellas sale la mitad de las veces.</p><ul><li>Pesca dos o tres veces en cada casilla, en orden, y guarda cuando encuentres una.</li><li>Si alguien cambia la frase de moda, cambian las casillas. No la toques hasta acabar.</li><li>No cuentan las casillas de la cascada ni el agua de encima.</li><li><b>Milotic:</b> sube la belleza con Pokéblocks azules hasta 170 o más y súbelo un nivel. Su Feebas mejor es el de naturaleza a la que le gusta lo seco: Modest, Mild, Rash o Quiet.</li></ul>`},

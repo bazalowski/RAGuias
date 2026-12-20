@@ -187,6 +187,26 @@ window.CARA=[['p:4'],['p:56','p:25'],['t:leader_brock'],['p:138','p:129'],['t:le
 // Un especialista por líder: evita que tu equipo principal se pase de nivel
 window.EQUIPO=[[56,'Mankey','Brock','Ruta 22. Low Kick a nv. 10 u 11.'],[43,'Oddish','Misty','Rutas 5, 6, 24 y 25. Sleep Powder y Absorb.'],[50,'Diglett','Lt. Surge','Cueva Diglett. Dig y Magnitude.'],[59,'Arcanine','Erika','Growlithe de la Ruta 8 y una Fire Stone.'],[97,'Hypno','Koga','Drowzee de la Ruta 11, evoluciona a nv. 26.'],[143,'Snorlax','Sabrina','Ruta 12 o 16. Strength, o Body Slam desde nv. 33.'],[131,'Lapras','Blaine y Giovanni','Regalo en Silph S.A. Surf e Ice Beam.'],[124,'Jynx','La Liga en solitario','Cambio en Ciudad Celeste. Lovely Kiss, Calm Mind, Psychic e Ice Punch.']];
 window.TRUCOS=[
+{id:'ocultas',t:'Mecánicas ocultas para exprimir el juego',b:`<p>Comprobadas en el código del juego (desensamblado <i>pokefirered</i>). Son las que más tiempo ahorran.</p>
+<h3>Capturar</h3>
+<ul>
+<li><b>Estado:</b> dormido o congelado multiplica la captura por 2; quemado, envenenado o paralizado, por 1,5. Siempre compensa dormir primero.</li>
+<li><b>Bestia errante</b> (Raikou, Entei o Suicune según tu inicial): nivel 50, conserva PS y estado entre encuentros. Bájale vida o duérmela, y vuelve a buscarla.</li>
+<li><b>Sin Synchronize:</b> en Rojo Fuego la naturaleza de los salvajes es siempre al azar. No pierdas tiempo con ella.</li>
+</ul>
+<h3>Encuentros</h3>
+<ul>
+<li><b>Truco del Repel:</b> el Repel compara con el primer Pokémon no debilitado. Ponlo de nivel justo y solo salen los de ese nivel o más.</li>
+<li><b>Más encuentros:</b> White Flute (+50%) o un primero con Illuminate. <b>Menos:</b> Black Flute (−50%), Stench (−50%) o Cleanse Tag en el primero (−33%).</li>
+</ul>
+<h3>Pickup: objetos gratis</h3>
+<ul>
+<li>Tras cada combate, un Pokémon con <b>Pickup</b> y sin objeto tiene un 10% de recoger algo. Meowth y Persian lo tienen.</li>
+<li>Reparto: Oran 15%, seis bayas de estado 10% cada una, y un 5% para TM10, PP Up, Rare Candy y Nugget.</li>
+<li>Lo mejor: un 1% cada una de <b>Spelon, Pamtre, Watmel y Durin</b>, bayas que no salen de otra forma. Lleva cuatro o cinco Meowth sin objeto al entrenar.</li>
+</ul>
+<h3>Repetir combates</h3>
+<ul><li>El VS Seeker se recarga andando 100 pasos. Úsalo para repetir combates contra entrenadores y subir de nivel sin buscar salvajes.</li></ul>`},
 {id:'set',t:'Los ocho logros de líder: por qué no saltan',b:`
 <p>En los comentarios de estos logros casi todas las quejas tienen la misma causa. Repasa esto antes de entrar:</p>
 <ul><li><b>SET está en las opciones del juego</b>, no en el emulador: OPTION, BATTLE STYLE, SET.</li>

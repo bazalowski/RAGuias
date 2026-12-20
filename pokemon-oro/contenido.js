@@ -272,6 +272,30 @@ window.EQUIPO = [
 ];
 
 window.TRUCOS = [
+{id:'ocultas',t:'Mecánicas ocultas para exprimir el juego',b:`<p>Comprobadas en el código del juego (desensamblado <i>pokegold</i>). Sirven para capturar antes, gastar menos y no perder intentos.</p>
+<h3>Capturar</h3>
+<ul>
+<li><b>Solo cuentan el sueño y la congelación.</b> Por un fallo del juego, quemar, envenenar o paralizar <b>no</b> mejora la captura. Duerme al objetivo.</li>
+<li><b>Fast Ball:</b> el ×4 solo funciona con Magnemite, Grimer y Tangela. Con Entei, Raikou y Suicune no hace nada.</li>
+<li><b>Moon Ball:</b> no da ningún bonus. <b>Love Ball:</b> el ×8 funciona con el mismo Pokémon del <b>mismo</b> sexo, no del contrario.</li>
+<li><b>Level Ball:</b> ×2 si tu Pokémon tiene más nivel; ×4 con más del doble; ×8 con más del cuádruple. Ideal para los legendarios con un Pokémon alto delante.</li>
+<li><b>Lure Ball:</b> ×3 en combates de pesca. <b>Heavy Ball:</b> buena con Snorlax, Onix, Steelix y Lapras.</li>
+<li><b>Bestias errantes:</b> conservan los PS y el estado de un encuentro a otro. Duerme o debilita un poco cada vez y vuelve a buscarlas.</li>
+</ul>
+<h3>Encuentros</h3>
+<ul>
+<li><b>Truco del Repel:</b> el Repel compara con el primer Pokémon <b>no debilitado</b> del equipo. Pon delante uno del nivel justo y solo saldrán los salvajes de ese nivel o más. Sirve para buscar los de nivel alto de una ruta o evitar los demás.</li>
+<li><b>Árboles con Headbutt:</b> cada árbol es «malo», «normal» o «raro» según su posición y el <b>último dígito de tu número de entrenador</b>. Si un árbol no da nada, prueba otro: no es mala suerte. Los raros son donde salen Heracross, Aipom y compañía con más frecuencia.</li>
+</ul>
+<h3>Amistad y cortes de pelo</h3>
+<ul>
+<li><b>Hermano mayor</b> (mar, jue, sáb): 20% de corte bueno (+5). <b>Hermano menor</b> (dom, mié, vie): 10% de corte muy bueno (+10). Una vez al día cada uno: para «Dad Got Me That Fade», visita los dos días alternos.</li>
+<li>Subir de nivel da +5 de amistad hasta 100. Las hierbas amargas (Heal Powder, Energy Root, Revival Herb) la bajan entre 5 y 20 puntos: úsalas con Pokémon que no necesiten amistad.</li>
+</ul>
+<h3>Niveles máximos de los logros de gimnasio</h3>
+<ul><li>La experiencia se reparte entre todos los que salen al combate. Para dejar a un Pokémon justo por debajo del límite, sácalo y cámbialo antes de que acabe el combate, o no lo saques.</li><li>El Exp. Share también reparte: quítaselo antes de los gimnasios con límite.</li></ul>
+<h3>Caja del PC</h3>
+<ul><li>El sorteo de la radio (Lucky Number) solo revisa el equipo y las cajas 1 a 9: guarda tus Pokémon ahí si quieres premio.</li></ul>`},
 {id:'set',t:'Cómo funciona el nivel máximo', b:`
 <p>Lo explicó uno de los autores del set en los comentarios: el juego mira el nivel del <b>Pokémon que está en combate</b>, y solo invalida el logro si supera el límite <b>y usa un movimiento</b>.</p>
 <ul><li>Puedes llevar Pokémon pasados de nivel en el equipo.</li><li>Puedes sacarlos para aguantar un golpe mientras revives a otro, siempre que no ataquen.</li><li>Los objetos en combate (X Attack, pociones) están permitidos.</li><li>Si alguien sube de nivel a mitad del combate y se pasa, cámbialo antes de atacar.</li></ul>

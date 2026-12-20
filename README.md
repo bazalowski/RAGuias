@@ -7,7 +7,11 @@ Guías interactivas en español para completar juegos al 100% en RetroAchievemen
 - [Pokémon Rojo Fuego](pokemon-rojo-fuego/): 61 logros
 - [Pokémon Mystery Dungeon: Equipo de Rescate Rojo](pokemon-mystery-dungeon-rojo/): 127 logros
 
+Todas incluyen una sección de **mecánicas ocultas** comprobadas en el código del juego, para sacar los logros antes y con menos intentos.
+
 ## Añadir una guía
+
+Para hacer una guía nueva con la misma calidad, usa el prompt de [PROMPT_GUIAS.md](PROMPT_GUIAS.md).
 
 1. Crea una carpeta con el nombre del juego y pon dentro su `index.html`.
 2. Copia el bloque de una guía en el `index.html` principal y cambia el enlace y los textos.
@@ -34,3 +38,8 @@ Lo mismo que en Oro, con sus propios datos: 357 mapas, 452 combates con revancha
 Guías de fans, gratuitas y sin relación con Nintendo, Game Freak ni RetroAchievements. Pokémon, sus mapas y sus imágenes son de sus dueños.
 
 [pret/pokeemerald](https://github.com/pret/pokeemerald), PokeAPI y la comunidad de [RetroAchievements](https://retroachievements.org/game/668), para Esmeralda.
+
+
+## Qué hay en `pokemon-mystery-dungeon-rojo/`
+
+Una sola página con todo dentro. Pisos, reglas, Pokémon de cada piso, probabilidad de reclutar, zonas amigas y sprites sacados de [pret/pmd-red](https://github.com/pret/pmd-red). Insignias, porcentaje de jugadores y consejos de los comentarios de [RetroAchievements](https://retroachievements.org/game/2816).
