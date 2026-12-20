@@ -5,6 +5,7 @@ Guías interactivas en español para completar juegos al 100% en RetroAchievemen
 - [Pokémon Oro](pokemon-oro/): 72 logros
 - [Pokémon Esmeralda](pokemon-esmeralda/): 197 logros
 - [Pokémon Rojo Fuego](pokemon-rojo-fuego/): 61 logros
+- [Pokémon Mystery Dungeon: Equipo de Rescate Rojo](pokemon-mystery-dungeon-rojo/): 127 logros
 
 ## Añadir una guía
 
