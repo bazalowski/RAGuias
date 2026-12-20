@@ -570,7 +570,7 @@ function monta(){const r=P.reg;cierra();$('#sal').hidden=!W.g;$('#sal').textCont
  w.innerHTML=Object.entries(W.m).map(([m,p])=>{const q=M[m];return `<button class="wm" data-m="${m}" aria-label="${esc(q.n)}" style="left:${p[0]*16}px;top:${p[1]*16}px;width:${q.w*16}px;height:${q.h*16}px"><img src="${U(`img/mapas/${m}.webp`)}" alt="" draggable="false"></button><span class="wl ${PUE.test(m)||W.g?'':'r'}" data-lm="${m}" style="left:${(p[0]+q.w/2)*16}px;top:${(p[1]+(W.g?-1:PUE.test(m)?0:q.h/2))*16}px">${esc(q.n)}</span>`}).join('')+
  (W.g?[]:G.d).filter(d=>d[0]==r).map(d=>`<button class="wp ${SOSO(d[3])?'so':''}" data-m="${d[3]}" data-zz="${M[d[3]].z}" style="left:${d[1]*16+8}px;top:${d[2]*16+8}px" title="${esc(nomG(d[3]))}" aria-label="${esc(nomG(d[3]))}"><b></b></button>`).join('');
  encaja();marcaBus();capas();paint()}
-const nomG=m=>M[m].n.replace(/,? ?\(?(B?\d+F|sala \d|entrada|interior|camino|recepción|planta|este|oeste|norte|centro$).*$/,'').replace(/^Zona Safari.*/,'Zona Safari').replace(/^Sala de Lorelei/,'Liga Pokémon');
+const nomG=m=>/^Sala de Lorelei/.test(M[m].n)?'Liga Pokémon':M[m].n.replace(/(,? B?\d+F\b|,? sala \d|, (entrada|interior|recepción|planta|muelle|salón|camino|fondo|centro|exterior|azotea)| norte-sur| este-oeste).*$/,'');
 const SOSO=m=>!grupoDe(m).some(x=>PM[x].some(p=>'ihgut'.includes(p.l))||G.ti[MK.indexOf(x)]);
 const wv=$('#wv');
 function pon(){const r=wv.getBoundingClientRect(),w=W.w*16*kk,h=W.h*16*kk;tx=w<r.width?(r.width-w)/2:Math.min(60,Math.max(r.width-w-60,tx));ty=h<r.height?(r.height-h)/2:Math.min(60,Math.max(r.height-h-60,ty));
