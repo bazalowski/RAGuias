@@ -3,6 +3,7 @@
 Guías interactivas en español para completar juegos al 100% en RetroAchievements.
 
 - [Pokémon Oro](pokemon-oro/): 72 logros
+- [Pokémon Esmeralda](pokemon-esmeralda/): 197 logros
 - [Pokémon Rojo Fuego](pokemon-rojo-fuego/): 61 logros
 
 ## Añadir una guía
@@ -30,3 +31,5 @@ Lo mismo que en Oro, con sus propios datos: 357 mapas, 452 combates con revancha
 [pret/pokegold](https://github.com/pret/pokegold), [PokeAPI/sprites](https://github.com/PokeAPI/sprites), [mapa de Johto de SimplyBLG](https://simplyblgdev.github.io/Pokemon/Johto), [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), Bulbapedia, [Project Pokémon](https://projectpokemon.org/docs/other/generation-2-headbutt-mechanics-r100/), [RetroAchievements](https://retroachievements.org/game/576) y la checklist de tomojin.
 
 Guías de fans, gratuitas y sin relación con Nintendo, Game Freak ni RetroAchievements. Pokémon, sus mapas y sus imágenes son de sus dueños.
+
+[pret/pokeemerald](https://github.com/pret/pokeemerald), PokeAPI y la comunidad de [RetroAchievements](https://retroachievements.org/game/668), para Esmeralda.
