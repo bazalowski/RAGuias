@@ -9,4 +9,17 @@ Guías interactivas en español para completar juegos al 100% en RetroAchievemen
 1. Crea una carpeta con el nombre del juego y pon dentro su `index.html`.
 2. Copia el bloque de una guía en el `index.html` principal y cambia el enlace y los textos.
 
-Guías de fans, sin relación con Nintendo ni con RetroAchievements.
+## Qué hay en `pokemon-oro/`
+
+- `index.html`, `estilo.css` y `app.js`: la página.
+- `contenido.js`: los textos que se pueden editar a mano (ruta, logros, combates y trucos).
+- `datos.js`: mapas, objetos, árboles, tiendas, los 366 combates, apariciones y Pokédex, sacados del código del juego.
+- `img/`: mapas e imágenes del juego.
+- `sw.js`: permite abrir la guía sin internet después de la primera visita.
+- `Pokemon_Oro_100.html`: la guía entera en un solo archivo, para descargar.
+
+## Créditos
+
+[pret/pokegold](https://github.com/pret/pokegold), [PokeAPI/sprites](https://github.com/PokeAPI/sprites), [mapa de Johto de SimplyBLG](https://simplyblgdev.github.io/Pokemon/Johto), [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), Bulbapedia, [Project Pokémon](https://projectpokemon.org/docs/other/generation-2-headbutt-mechanics-r100/), [RetroAchievements](https://retroachievements.org/game/576) y la checklist de tomojin.
+
+Guías de fans, gratuitas y sin relación con Nintendo, Game Freak ni RetroAchievements. Pokémon, sus mapas y sus imágenes son de sus dueños.
