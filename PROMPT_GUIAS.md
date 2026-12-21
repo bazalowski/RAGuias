@@ -40,22 +40,29 @@ Uso la guía en tablet, en una Retroid Pocket 5 (960×544) y en el navegador del
    - Ponlas en una sección «Mecánicas ocultas para exprimir el juego», abierta
      por defecto, y cítalas donde toquen (en el logro o la zona correspondiente).
    - No inventes: si no lo has visto en el código o en una fuente fiable, no va.
-5. Diseño y funciones (igual que las guías que ya hay en el repo):
-   - Web estática: index.html, estilo.css, datos.js, contenido.js, app.js, sw.js
-     (funciona sin conexión) e img/. Además, un único archivo *_100.html descargable
-     con todo dentro.
-   - Secciones: ruta paso a paso, mapa o mazmorras, logros con insignias reales,
-     colección (Pokédex o equivalente) con cómo conseguir cada cosa, combates o
-     jefes, trucos y mecánicas, fuentes.
-   - Progreso marcable que se guarda en el navegador, con exportar e importar.
-   - Buscador y filtros (todos, faltan, hechos). Tema claro y oscuro.
-   - Sprites y mapas reales sacados del juego. Nada de tiers inventados: si hay
-     ranking, que sea con datos (estadísticas o uso real), de más a menos fuerte.
+5. Diseño y funciones (reutiliza lo que ya hay en el repo, no lo rehagas):
+   - Lee README.md. El diseño y la capa de juego están en comun/ (base.css y
+     juego.js) y se comparten. Copia la estructura de la guía más parecida:
+     index.html, app.js, datos.js, contenido.js e img/.
+   - Dale su propio mundo visual: un tema nuevo en base.css con colores de la
+     interfaz del juego y el marco de sus ventanas, sacado del código.
+   - Rellena window.GUIA al final de app.js para que funcionen el compañero, la
+     tarjeta, el siguiente paso y el camino de etapas. El compañero y los rangos
+     salen del juego (evoluciones, categorías, medallas), no se inventan.
+   - Secciones: partida (ruta), mapa o mazmorras, logros con insignias reales,
+     colección con cómo conseguir cada cosa, combates o jefes, trucos y mecánicas.
+   - Progreso en el navegador, con exportar e importar. Nunca cambies los nombres
+     de las marcas de una guía publicada: se perdería el progreso.
+   - Sprites y mapas reales. Nada de tiers inventados: si hay ranking, que sea
+     con datos, de más a menos fuerte.
+   - Añádela a comun/juegos.js y a herramientas/montar.py, y ejecuta montar.py.
 6. Comprueba antes de publicar:
    - Sin errores en consola. Sin scroll horizontal.
    - Capturas a 1280×800 (tablet/PC), 960×544 en oscuro (Retroid) y 390×844 (móvil).
      Míralas y arregla lo que se vea mal.
    - Totales de logros y puntos iguales a RetroAchievements.
+   - Marca y desmarca cosas, evoluciona al compañero, prueba el mando, el archivo
+     descargado y la guía sin internet.
    - Muestras al azar de datos contra el código.
 7. Publica: commit, push, espera a GitHub Pages y abre la guía en vivo.
    Enlázala en la portada (index.html) y en el README.

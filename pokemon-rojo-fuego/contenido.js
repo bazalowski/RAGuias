@@ -201,7 +201,7 @@ window.TRUCOS=[
 </ul>
 <h3>Pickup: objetos gratis</h3>
 <ul>
-<li>Tras cada combate, un Pokémon con <b>Pickup</b> y sin objeto tiene un 10% de recoger algo. Meowth y Persian lo tienen.</li>
+<li>Tras cada combate, un Pokémon con <b>Pickup</b> y sin objeto tiene un 10% de recoger algo. Meowth la tiene (rutas 5 a 8); Persian no, así que no lo evoluciones.</li>
 <li>Reparto: Oran 15%, seis bayas de estado 10% cada una, y un 5% para TM10, PP Up, Rare Candy y Nugget.</li>
 <li>Lo mejor: un 1% cada una de <b>Spelon, Pamtre, Watmel y Durin</b>, bayas que no salen de otra forma. Lleva cuatro o cinco Meowth sin objeto al entrenar.</li>
 </ul>

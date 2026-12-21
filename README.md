@@ -9,25 +9,32 @@ Guías interactivas en español para completar juegos al 100% en RetroAchievemen
 
 Todas incluyen una sección de **mecánicas ocultas** comprobadas en el código del juego, para sacar los logros antes y con menos intentos.
 
+## Cómo está montado
+
+- `index.html`: la portada, «Elige partida». Lee tu progreso de cada guía.
+- `comun/base.css`: el diseño de todas las guías, con un tema por juego (`data-juego`).
+- `comun/juego.js`: la capa de juego (compañero, tarjeta, siguiente paso, camino de etapas, avisos, sonido y mando).
+- `comun/juegos.js`: la lista de guías de la portada.
+- `comun/img/`: marcos de ventana y medallas sacados de cada juego, y las imágenes de la portada.
+- `herramientas/montar.py`: prepara todo para publicar.
+
+Cada carpeta de guía tiene:
+
+- `index.html` y `app.js`: la página.
+- `contenido.js`: los textos que se pueden editar a mano (ruta, logros, combates y trucos).
+- `datos.js`: lo sacado del código del juego.
+- `img/`: mapas y sprites del juego.
+- `sw.js` y `*_100.html`: uso sin internet y archivo único. **No se editan**: los escribe `montar.py`.
+
+Después de cambiar cualquier cosa, ejecuta `python3 herramientas/montar.py` y sube los cambios.
+
 ## Añadir una guía
 
 Para hacer una guía nueva con la misma calidad, usa el prompt de [PROMPT_GUIAS.md](PROMPT_GUIAS.md).
 
-1. Crea una carpeta con el nombre del juego y pon dentro su `index.html`.
-2. Copia el bloque de una guía en el `index.html` principal y cambia el enlace y los textos.
-
-## Qué hay en `pokemon-oro/`
-
-- `index.html`, `estilo.css` y `app.js`: la página.
-- `contenido.js`: los textos que se pueden editar a mano (ruta, logros, combates y trucos).
-- `datos.js`: mapas, objetos, árboles, tiendas, los 366 combates, apariciones y Pokédex, sacados del código del juego.
-- `img/`: mapas e imágenes del juego.
-- `sw.js`: permite abrir la guía sin internet después de la primera visita.
-- `Pokemon_Oro_100.html`: la guía entera en un solo archivo, para descargar.
-
-## Qué hay en `pokemon-rojo-fuego/`
-
-Lo mismo que en Oro, con sus propios datos: 357 mapas, 452 combates con revanchas, la Torre Desafío, tiendas con precios y los 170 Pokémon que cuentan. El progreso se guarda aparte del de Oro.
+1. Crea su carpeta con la misma estructura.
+2. Añade su tema en `comun/base.css` y su bloque en `comun/juegos.js`.
+3. Añádela a `GUIAS` en `herramientas/montar.py` y ejecútalo.
 
 ## Créditos
 
@@ -39,7 +46,4 @@ Guías de fans, gratuitas y sin relación con Nintendo, Game Freak ni RetroAchie
 
 [pret/pokeemerald](https://github.com/pret/pokeemerald), PokeAPI y la comunidad de [RetroAchievements](https://retroachievements.org/game/668), para Esmeralda.
 
-
-## Qué hay en `pokemon-mystery-dungeon-rojo/`
-
-Una sola página con todo dentro. Pisos, reglas, Pokémon de cada piso, probabilidad de reclutar, zonas amigas y sprites sacados de [pret/pmd-red](https://github.com/pret/pmd-red). Insignias, porcentaje de jugadores y consejos de los comentarios de [RetroAchievements](https://retroachievements.org/game/2816).
+[pret/pokegold](https://github.com/pret/pokegold), para Oro. [pret/pokeemerald](https://github.com/pret/pokeemerald), para Esmeralda. [pret/pmd-red](https://github.com/pret/pmd-red) y la comunidad de [RetroAchievements](https://retroachievements.org/game/2816), para Mystery Dungeon.

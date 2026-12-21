@@ -35,7 +35,7 @@ const ins=l=>`<img class="ins" data-l="${l.n}" src="${RAB}${l.b}${on(l.id)?'':'_
 // si la insignia no carga (sin internet), se dibuja la figura de reserva
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.dataset.l)return;const [t,v]=L[i.dataset.l-1].f.split(':'),c=t=='p'?16:8,n=t=='p'?v-1:G.t.indexOf(v),im=new Image;im.onload=()=>{const q=document.createElement('canvas');q.width=q.height=56;q.getContext('2d').drawImage(im,n%c*56,(n/c|0)*56,56,56,0,0,56,56);i.dataset.v='a'+i.dataset.l;i.classList.toggle('on',on('a'+i.dataset.l));i.removeAttribute('data-l');i.style.imageRendering='pixelated';i.src=q.toDataURL()};im.src=U(`img/${t=='p'?'pokemon':'entrenadores'}.webp`)},true);
 // ---------- marcar
-function setTick(id,v){PEND=true;T[id]=v?Date.now():-Date.now();save();push(id);paint()}
+function setTick(id,v){PEND=true;T[id]=v?Date.now():-Date.now();save();push(id);paint();window.JUEGO?.marca(id,v)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)setTick(b.dataset.id,!on(b.dataset.id))});
 const LISTS={};
 RUTA.forEach((f,i)=>LISTS['r'+i]=()=>f.s.map((_,j)=>({id:`r${i}_${j}`})));
@@ -54,15 +54,15 @@ function paint(){
  for(const i of $$('img.ins[data-l]')){const l=L[i.dataset.l-1],u=RAB+l.b+(on(l.id)?'':'_lock')+'.png';if(i.getAttribute('src')!=u)i.src=u}
  for(const b of $$('[data-v]'))b.classList.toggle('on',on(b.dataset.v));
  for(const b of $$('[data-k]')){const k=K[b.dataset.k-1];b.classList.toggle(b.classList.contains('pb')?'c':'on',!!k.id&&caza(k));b.classList.toggle('otro',!!k.id&&on(k.id)&&!caza(k))}
- const n=cnt(L),p=L.reduce((s,a)=>s+(on(a.id)?a.p:0),0);
- $('#pt').textContent=`${n}/72 logros, ${p}/685 puntos`;$('#pb').style.width=n/72*100+'%';
+
  for(const el of $$('[data-c]')){const l=LISTS[el.dataset.c]?.()||[],c=cnt(l);if(el.classList.contains('bar'))el.firstChild.style.width=(l.length?c/l.length*100:0)+'%';else el.textContent=l.length?`${c}/${l.length}`:''}
  for(const b of $$('.wp')){const l=LISTS[b.dataset.zz]?.()||[];b.classList.toggle('ok',l.length&&cnt(l)==l.length)}
  for(const b of $$('[data-fr]'))b.setAttribute('aria-checked',P.fr?.[b.dataset.fr]==hoy());
  if(W)pinta();
+ window.JUEGO?.pinta();
 }
 // ---------- navegación
-const TB=[['ruta','Ruta'],['zonas','Mapa'],['logros','Logros'],['dex','Pokédex'],['combates','Combates'],['trucos','Trucos']];
+const TB=[['ruta','Partida'],['zonas','Mapa'],['logros','Logros'],['dex','Pokédex'],['combates','Combates'],['trucos','Trucos']];
 $('.rail').innerHTML=TB.map(t=>`<a href="#${t[0]}">${fg(G.ic[t[0]])}${t[1]}</a>`).join('');
 // ---------- Ruta
 const CARA=[['p:155'],['t:falkner','p:95'],['t:grunt_m','t:bugsy'],['t:whitney','p:66'],['t:morty','p:133'],['p:131'],['t:chuck','p:213'],['t:pryce','t:jasmine'],['t:executive_m','p:250'],['t:clair','p:147'],['t:will','t:koga','t:champion'],['p:170'],['t:janine','t:lt_surge','t:sabrina'],['t:misty','p:143'],['t:brock','t:blaine','t:blue'],['t:red','p:243']];
@@ -248,10 +248,10 @@ $('#vz').addEventListener('click',e=>{const a=e.target.closest('.ent'),b=e.targe
  if(d){const q=d.closest('.mp'),v=$('.cv',q),x=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,y=(v.scrollTop+v.clientHeight/2)/v.scrollHeight;drawMap(q,Math.min(4,Math.max(.5,q.dataset.s*(d.dataset.es>0?1.5:1/1.5))));v.scrollTo(x*v.scrollWidth-v.clientWidth/2,y*v.scrollHeight-v.clientHeight/2);paint()}
  if(e.target.closest('[data-vm]')){irA('zonas')}});
 // ---------- Logros
-const rar=u=>u<20?'Muy raro':u<30?'Raro':u<45?'Poco común':'Común';
+const rar=u=>u<3?'Muy raro':u<10?'Raro':u<25?'Poco común':'Común';
 const TOT={i:'El juego marca 142 porque 5 se suman solos.'};
 const lo=(n,c)=>{const a=L[n-1],l=a.c&&SETS[a.c],sb=SUB[a.c],me=/Part 1/.test(a.t);
- return `<article class="lo" id="l-${n}" data-a="${a.id}" data-kk="${a.k}"><button class="a" role="checkbox" aria-checked="${on(a.id)}" data-id="${a.id}">${ins(a)}<span><h4>${esc(a.t)}</h4><p class="d">${esc(a.d)}</p>${a.h?`<p class="h">${esc(a.h)}</p>`:''}<span class="mt"><b>${a.p} punto${a.p>1?'s':''}</b>${a.k=='m'?chip('Perdible','m'):''}<span title="Jugadores que lo tienen en RetroAchievements">${rar(a.u)}: lo tiene el ${String(a.u.toFixed(1)).replace('.',',')} %</span></span></span><span class="bx"></span></button>${l?`<div class="sub"><div class="bar" data-c="s-${a.c}"><i></i></div><span class="cnt" data-c="s-${a.c}"></span> <span class="mut">${me?`Necesitas ${Math.ceil(l.length/2)}.`:TOT[a.c]||''}</span>${sb?(a.c=='u'?`<div class="uo">${sb.items.map(i=>`<button role="checkbox" aria-checked="${on(i[0])}" data-id="${i[0]}">${i[1]}</button>`).join('')}</div>`:sb.items.map(i=>row(i[0],esc(i[1]))).join(''))+(sb.n?`<p class="pq">${esc(sb.n)}</p>`:''):''}</div>`:''}</article>`};
+ return `<article class="lo" id="l-${n}" data-a="${a.id}" data-kk="${a.k}" data-r="${a.u<3?0:a.u<10?1:a.u<25?2:3}"><button class="a" role="checkbox" aria-checked="${on(a.id)}" data-id="${a.id}">${ins(a)}<span><h4>${esc(a.t)}</h4><p class="d">${esc(a.d)}</p>${a.h?`<p class="h">${esc(a.h)}</p>`:''}<span class="mt"><b>${a.p} punto${a.p>1?'s':''}</b>${a.k=='m'?chip('Perdible','m'):''}<span class="rar" title="Jugadores que lo tienen en RetroAchievements">${rar(a.u)}: lo tiene el ${String(a.u.toFixed(1)).replace('.',',')} %</span></span></span><span class="bx"></span></button>${l?`<div class="sub"><div class="bar" data-c="s-${a.c}"><i></i></div><span class="cnt" data-c="s-${a.c}"></span> <span class="mut">${me?`Necesitas ${Math.ceil(l.length/2)}.`:TOT[a.c]||''}</span>${sb?(a.c=='u'?`<div class="uo">${sb.items.map(i=>`<button role="checkbox" aria-checked="${on(i[0])}" data-id="${i[0]}">${i[1]}</button>`).join('')}</div>`:sb.items.map(i=>row(i[0],esc(i[1]))).join(''))+(sb.n?`<p class="pq">${esc(sb.n)}</p>`:''):''}</div>`:''}</article>`};
 const lid=n=>LIDER[n]||norm(n).replace(/[^a-z]/g,'');
 const CB=COMBATES,CI=Object.fromEntries(CB.map(c=>[c[0],c]));
 $('#s-logros').innerHTML=`<div class="sh"><h2>Los 72 logros</h2><p>Toca una insignia para ir a ella. Se encienden al marcarlas.</p></div><div class="vit">${L.map(l=>`<button data-l2="${l.n}" data-v="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}">${ins(l)}</button>`).join('')}</div>
@@ -335,7 +335,7 @@ let arm=0;$('#br').onclick=e=>{if(!arm){arm=1;e.target.textContent='¿Seguro? Pu
 // ---------- secciones
 let HA=null;
 function irA(h){if(location.hash!='#'+h)location.hash=h;show()}
-function show(){const full=location.hash.slice(1);if(full===HA&&HA)return;HA=full;let [h,z]=full.split('/');const ids=TB.map(t=>t[0]);if(!ids.includes(h))h=ids.includes(P.tab)?P.tab:'zonas';P.tab=h;
+function show(){const full=location.hash.slice(1);if(full===HA&&HA)return;HA=full;let [h,z]=full.split('/');const ids=TB.map(t=>t[0]);if(!ids.includes(h))h=ids.includes(P.tab)?P.tab:'ruta';P.tab=h;
  for(const t of ids)$('#s-'+t).hidden=t!=h;for(const a of $$('.rail a'))a.toggleAttribute('aria-current',a.hash=='#'+h);
  if(h=='zonas'){const d=z&&ZI[z];$('#vm').hidden=!!d;$('#vz').hidden=!d;if(d){P.z=z;drawZone()}else{if(!W){region(P.reg||'J');panel()}else if(!SEL&&!BUS)encaja()}}
  if(h=='dex'&&!$('#dl').firstChild)drawD();save();scrollTo(0,0)}
@@ -351,6 +351,7 @@ function merge(m){let c=false;for(const i in m){const v=+m[i];if(Number.isFinite
 (async()=>{try{const u=await window.claude?.use?.('user'),d=await window.claude?.use?.('db');if(!u||!d)return;const id=await u.id();if(!id)return;UID=id;DB=d;
  d.collection('data/users/'+id).onSnapshot(s=>{for(const x of s.docs)merge(x.data().m||{});$('#sync').textContent='Sincronizado'},()=>{$('#sync').textContent='Guardado en este navegador'});
  for(const i in T)dirty.add(cat(i));if(dirty.size)flush()}catch(e){}})();
+window.GUIA={juego:'oro',T:()=>T,P,on,save,setTick,L,K,E,C,M,SETS,LISTS,RUTA,CARA,cara,pk,ins,esc,logroDe,irLogro,filtra:fL};
 show();paint();
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
