@@ -1,0 +1,413 @@
+{
+ "$ayuda": "Qué es cada campo: GUIA_JSON.md",
+ "id": "ejemplo",
+ "estado": "borrador",
+ "ra": 0,
+ "titulo": "Cueva de Cristal (juego de ejemplo)",
+ "corto": "Cueva de Cristal",
+ "consola": "Mega Drive",
+ "frase": "Un juego inventado que enseña todo lo que puede llevar una guía.",
+ "portada": "img/portada.png",
+ "tema": {
+  "principal": "#5a3fb0",
+  "acento": "#5fe0ee",
+  "pixel": true
+ },
+ "totales": {
+  "logros": 8,
+  "puntos": 92
+ },
+ "obligaARepetir": [
+  "**Guardián de piedra:** solo hay un intento de vencerlo sin daño. Guarda antes de entrar.",
+  "**Pasadizo olvidado:** la sala se cierra al vencer al Guardián."
+ ],
+ "grupos": [
+  {
+   "id": "historia",
+   "titulo": "La historia",
+   "texto": "Salen al avanzar."
+  },
+  {
+   "id": "coleccion",
+   "titulo": "Coleccionar",
+   "texto": "Con contador: se llenan al marcar objetos."
+  },
+  {
+   "id": "retos",
+   "titulo": "Retos",
+   "texto": "Déjalos para una segunda vuelta."
+  }
+ ],
+ "logros": [
+  {
+   "id": 901,
+   "titulo": "Primeros pasos",
+   "original": "Reach the second room",
+   "desc": "Llega a la segunda sala.",
+   "puntos": 2,
+   "tipo": "progreso",
+   "insignia": "",
+   "pct": 91.0,
+   "grupo": "historia",
+   "como": "Sal por la derecha de la primera sala.",
+   "jugadores": ""
+  },
+  {
+   "id": 902,
+   "titulo": "Guardián de piedra",
+   "original": "Defeat the Stone Guardian",
+   "desc": "Vence al Guardián de piedra.",
+   "puntos": 5,
+   "tipo": "progreso",
+   "insignia": "",
+   "pct": 62.0,
+   "grupo": "historia",
+   "como": "Tres golpes en la espalda después de cada embestida.",
+   "jugadores": ""
+  },
+  {
+   "id": 903,
+   "titulo": "La reina de cristal",
+   "original": "Defeat the Crystal Queen",
+   "desc": "Vence a la Reina de cristal.",
+   "puntos": 10,
+   "tipo": "final",
+   "insignia": "",
+   "pct": 21.0,
+   "grupo": "historia",
+   "como": "Rompe los cuatro espejos antes de atacarla.",
+   "jugadores": ""
+  },
+  {
+   "id": 904,
+   "titulo": "Llavero completo",
+   "original": "Collect all 4 keys",
+   "desc": "Consigue las 4 llaves.",
+   "puntos": 10,
+   "tipo": "",
+   "insignia": "",
+   "pct": 13.0,
+   "grupo": "coleccion",
+   "como": "Están todas en el mapa.",
+   "jugadores": "",
+   "cuenta": "llaves"
+  },
+  {
+   "id": 905,
+   "titulo": "Todo lo que brilla",
+   "original": "Collect all 6 gems",
+   "desc": "Consigue las 6 gemas.",
+   "puntos": 10,
+   "tipo": "",
+   "insignia": "",
+   "pct": 8.4,
+   "grupo": "coleccion",
+   "como": "La sexta está en la sala secreta.",
+   "jugadores": "",
+   "cuenta": "gemas"
+  },
+  {
+   "id": 906,
+   "titulo": "Sin un rasguño",
+   "original": "Defeat the Stone Guardian without taking damage",
+   "desc": "Vence al Guardián sin recibir daño.",
+   "puntos": 25,
+   "tipo": "perdible",
+   "insignia": "",
+   "pct": 2.1,
+   "grupo": "retos",
+   "como": "Quédate pegado a la pared izquierda: la embestida se para justo antes.",
+   "jugadores": "Varios recomiendan bajar el volumen y fijarse solo en el parpadeo de los ojos."
+  },
+  {
+   "id": 907,
+   "titulo": "Contrarreloj",
+   "original": "Finish the game in under 20 minutes",
+   "desc": "Termina el juego en menos de 20 minutos.",
+   "puntos": 25,
+   "tipo": "",
+   "insignia": "",
+   "pct": 0.95,
+   "grupo": "retos",
+   "como": "Salta los textos con Start y coge solo las llaves.",
+   "jugadores": ""
+  },
+  {
+   "id": 908,
+   "titulo": "Pasadizo olvidado",
+   "original": "Find the hidden room",
+   "desc": "Encuentra la sala secreta.",
+   "puntos": 5,
+   "tipo": "perdible",
+   "insignia": "",
+   "pct": 19.0,
+   "grupo": "retos",
+   "como": "Empuja la antorcha de la sala 3.",
+   "jugadores": ""
+  }
+ ],
+ "ruta": [
+  {
+   "titulo": "La entrada",
+   "pasos": [
+    {
+     "texto": "Activa el modo hardcore antes de cargar el juego.",
+     "perdible": true,
+     "id": "162464"
+    },
+    {
+     "logro": 901
+    },
+    {
+     "texto": "Coge la **llave de latón** y las dos primeras gemas.",
+     "logros": [
+      904,
+      905
+     ],
+     "mapa": "cueva",
+     "id": "90f277"
+    }
+   ]
+  },
+  {
+   "titulo": "El Guardián",
+   "pasos": [
+    {
+     "logro": 908,
+     "texto": "Antes del jefe, empuja la antorcha y entra en la sala secreta.",
+     "perdible": true,
+     "mapa": "cueva"
+    },
+    {
+     "texto": "Guarda la partida delante de la puerta.",
+     "perdible": true,
+     "id": "d9c685"
+    },
+    {
+     "logro": 902,
+     "logros": [
+      906
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "La Reina",
+   "pasos": [
+    {
+     "texto": "Reúne lo que te falte: al entrar ya no puedes volver.",
+     "logros": [
+      904,
+      905
+     ],
+     "mapa": "cueva",
+     "id": "7b3d5a"
+    },
+    {
+     "logro": 903
+    },
+    {
+     "texto": "Segunda vuelta: contrarreloj.",
+     "logros": [
+      907
+     ],
+     "id": "74227a"
+    }
+   ]
+  }
+ ],
+ "colecciones": [
+  {
+   "id": "llaves",
+   "titulo": "Llaves",
+   "items": [
+    {
+     "id": "laton",
+     "nombre": "Llave de latón",
+     "zona": "Sala 1",
+     "donde": "Detrás de la estatua.",
+     "img": "img/llave1.png"
+    },
+    {
+     "id": "rubi",
+     "nombre": "Llave de rubí",
+     "zona": "Sala 2",
+     "donde": "Detrás de la estatua.",
+     "img": "img/llave2.png"
+    },
+    {
+     "id": "zafiro",
+     "nombre": "Llave de zafiro",
+     "zona": "Sala 4",
+     "donde": "Detrás de la estatua.",
+     "img": "img/llave3.png"
+    },
+    {
+     "id": "amatista",
+     "nombre": "Llave de amatista",
+     "zona": "Sala 6",
+     "donde": "Detrás de la estatua.",
+     "img": "img/llave4.png"
+    }
+   ]
+  },
+  {
+   "id": "gemas",
+   "titulo": "Gemas",
+   "items": [
+    {
+     "id": "1",
+     "nombre": "Gema 1",
+     "zona": "Salas 1 a 3",
+     "donde": "En el suelo.",
+     "img": "img/gema.png"
+    },
+    {
+     "id": "2",
+     "nombre": "Gema 2",
+     "zona": "Salas 1 a 3",
+     "donde": "Tras el muro roto.",
+     "img": "img/gema.png"
+    },
+    {
+     "id": "3",
+     "nombre": "Gema 3",
+     "zona": "Salas 1 a 3",
+     "donde": "Sobre la cornisa.",
+     "img": "img/gema.png"
+    },
+    {
+     "id": "4",
+     "nombre": "Gema 4",
+     "zona": "Salas 1 a 3",
+     "donde": "En el cofre.",
+     "img": "img/gema.png"
+    },
+    {
+     "id": "5",
+     "nombre": "Gema 5",
+     "zona": "Salas 5 y 6",
+     "donde": "La suelta un murciélago.",
+     "img": "img/gema.png"
+    },
+    {
+     "id": "6",
+     "nombre": "Gema 6",
+     "zona": "Salas 5 y 6",
+     "donde": "En la sala secreta.",
+     "img": "img/gema.png",
+     "perdible": true
+    }
+   ]
+  }
+ ],
+ "mapas": [
+  {
+   "id": "cueva",
+   "titulo": "La cueva",
+   "img": "img/mapa.png",
+   "puntos": [
+    {
+     "item": "llaves-laton",
+     "x": 150,
+     "y": 90
+    },
+    {
+     "item": "llaves-rubi",
+     "x": 330,
+     "y": 110
+    },
+    {
+     "item": "llaves-zafiro",
+     "x": 110,
+     "y": 300
+    },
+    {
+     "item": "llaves-amatista",
+     "x": 560,
+     "y": 320
+    },
+    {
+     "item": "gemas-1",
+     "x": 80,
+     "y": 70
+    },
+    {
+     "item": "gemas-2",
+     "x": 120,
+     "y": 120
+    },
+    {
+     "item": "gemas-3",
+     "x": 270,
+     "y": 80
+    },
+    {
+     "item": "gemas-4",
+     "x": 520,
+     "y": 90
+    },
+    {
+     "item": "gemas-5",
+     "x": 350,
+     "y": 290
+    },
+    {
+     "item": "gemas-6",
+     "x": 570,
+     "y": 270
+    }
+   ],
+   "ancho": 640,
+   "alto": 416
+  }
+ ],
+ "jefes": [
+  {
+   "id": "guardian",
+   "nombre": "Guardián de piedra",
+   "img": "img/guardian.png",
+   "lugar": "Sala 3",
+   "debil": "La espalda",
+   "como": "Espera la embestida y golpea **tres veces**.\n\n- Fase 1: una embestida.\n- Fase 2: dos seguidas.",
+   "logros": [
+    902,
+    906
+   ]
+  },
+  {
+   "id": "reina",
+   "nombre": "Reina de cristal",
+   "img": "img/reina.png",
+   "lugar": "Sala 6",
+   "debil": "Los espejos",
+   "como": "Rompe los espejos en orden: arriba, derecha, abajo, izquierda.",
+   "logros": [
+    903
+   ]
+  }
+ ],
+ "mecanicas": [
+  {
+   "titulo": "Vida oculta",
+   "texto": "- Cada **8 gemas pequeñas** recuperas un punto de vida, aunque el juego no lo diga."
+  },
+  {
+   "titulo": "Suerte de los cofres",
+   "texto": "- El contenido se decide al **entrar en la sala**, no al abrir. Si no te gusta, sal y vuelve a entrar."
+  }
+ ],
+ "trucos": [
+  {
+   "titulo": "Botones que nadie explica",
+   "texto": "- **Abajo + salto:** atraviesa plataformas finas.\n- **Start** salta los textos."
+  }
+ ],
+ "fuentes": [
+  "Todo es inventado: el juego no existe. Sirve de muestra."
+ ],
+ "sinComprobar": [
+  "Nada: es un ejemplo."
+ ],
+ "clave": "ejemplo100.v1"
+}

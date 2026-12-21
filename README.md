@@ -1,49 +1,40 @@
-# Guías completistas
+# Guías al 100 %
 
-Guías interactivas en español para completar juegos al 100% en RetroAchievements.
+Guías interactivas en español para sacar el platino en RetroAchievements.
 
 - [Pokémon Oro](pokemon-oro/): 72 logros
-- [Pokémon Esmeralda](pokemon-esmeralda/): 197 logros
 - [Pokémon Rojo Fuego](pokemon-rojo-fuego/): 61 logros
+- [Pokémon Esmeralda](pokemon-esmeralda/): 197 logros
 - [Pokémon Mystery Dungeon: Equipo de Rescate Rojo](pokemon-mystery-dungeon-rojo/): 127 logros
 
-Todas incluyen una sección de **mecánicas ocultas** comprobadas en el código del juego, para sacar los logros antes y con menos intentos.
+## Añadir un juego
 
-## Cómo está montado
+1. Consigue tu clave de RetroAchievements (Settings, Keys, «Web API Key») y ponla en la variable `RA_API_KEY`. Es privada: nunca va en el repositorio.
+2. `python3 herramientas/nueva.py https://retroachievements.org/game/NÚMERO` crea la carpeta con todos los logros.
+3. Rellena su `guia.json` y pon las imágenes en `img/`. Cada campo está explicado en [GUIA_JSON.md](GUIA_JSON.md), y [ejemplo/](ejemplo/) los usa todos.
+4. `python3 herramientas/montar.py` lo comprueba todo y prepara la web. Si algo falla, dice qué y dónde.
+5. Cambia `estado` a `publicada`, vuelve a ejecutar `montar.py` y súbelo.
 
-- `index.html`: la portada, «Elige partida». Lee tu progreso de cada guía.
-- `comun/base.css`: el diseño de todas las guías, con un tema por juego (`data-juego`).
-- `comun/juego.js`: la capa de juego (compañero, tarjeta, siguiente paso, camino de etapas, avisos, sonido y mando).
-- `comun/juegos.js`: la lista de guías de la portada.
-- `comun/img/`: marcos de ventana y medallas sacados de cada juego, y las imágenes de la portada.
-- `herramientas/montar.py`: prepara todo para publicar.
+Para encargárselo a Claude, usa [PROMPT_GUIAS.md](PROMPT_GUIAS.md). Para poner al día los porcentajes y los logros nuevos de una guía: `python3 herramientas/nueva.py --actualizar carpeta`.
 
-Cada carpeta de guía tiene:
+## Qué hay en el repositorio
 
-- `index.html` y `app.js`: la página.
-- `contenido.js`: los textos que se pueden editar a mano (ruta, logros, combates y trucos).
-- `datos.js`: lo sacado del código del juego.
-- `img/`: mapas y sprites del juego.
-- `sw.js` y `*_100.html`: uso sin internet y archivo único. **No se editan**: los escribe `montar.py`.
+| Qué | Para qué |
+|---|---|
+| `*/guia.json` | Los datos de cada guía. Es lo que se edita. |
+| `comun/motor.js` | Convierte un `guia.json` en una guía. |
+| `comun/panel.js` | Lo que comparten todas: cabecera, índice de etapas, orden de logros, mando. |
+| `comun/base.css` | El diseño. |
+| `comun/descarga.js` | Hace el archivo único para usar sin internet, en el momento. |
+| `herramientas/` | `nueva.py` y `montar.py`. |
+| `vercel.json` | Configuración para publicar en Vercel. En GitHub Pages no hace nada. |
 
-Después de cambiar cualquier cosa, ejecuta `python3 herramientas/montar.py` y sube los cambios.
+Las cuatro guías de Pokémon son anteriores al motor común (`"motor": "propio"`): además de su `guia.json` tienen `app.js`, `contenido.js` y `datos.js`.
 
-## Añadir una guía
-
-Para hacer una guía nueva con la misma calidad, usa el prompt de [PROMPT_GUIAS.md](PROMPT_GUIAS.md).
-
-1. Crea su carpeta con la misma estructura.
-2. Añade su tema en `comun/base.css` y su bloque en `comun/juegos.js`.
-3. Añádela a `GUIAS` en `herramientas/montar.py` y ejecútalo.
+**No se editan a mano**, los escribe `montar.py`: `sw.js`, `archivos.json`, `comun/juegos.js`, `comun/temas.css` y, en las guías con motor común, `index.html` y `datos.js`.
 
 ## Créditos
 
-[pret/pokefirered](https://github.com/pret/pokefirered), [PokeAPI](https://github.com/PokeAPI/pokeapi), [WikiDex](https://www.wikidex.net/wiki/Islas_Sete) y la comunidad de [RetroAchievements](https://retroachievements.org/game/515), para Rojo Fuego.
+[pret](https://github.com/pret) (pokegold, pokefirered, pokeemerald y pmd-red), [PokeAPI](https://github.com/PokeAPI/pokeapi), [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), [WikiDex](https://www.wikidex.net/wiki/Islas_Sete) y la comunidad de [RetroAchievements](https://retroachievements.org).
 
-[pret/pokegold](https://github.com/pret/pokegold), [PokeAPI/sprites](https://github.com/PokeAPI/sprites), [mapa de Johto de SimplyBLG](https://simplyblgdev.github.io/Pokemon/Johto), [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), Bulbapedia, [Project Pokémon](https://projectpokemon.org/docs/other/generation-2-headbutt-mechanics-r100/), [RetroAchievements](https://retroachievements.org/game/576) y la checklist de tomojin.
-
-Guías de fans, gratuitas y sin relación con Nintendo, Game Freak ni RetroAchievements. Pokémon, sus mapas y sus imágenes son de sus dueños.
-
-[pret/pokeemerald](https://github.com/pret/pokeemerald), PokeAPI y la comunidad de [RetroAchievements](https://retroachievements.org/game/668), para Esmeralda.
-
-[pret/pokegold](https://github.com/pret/pokegold), para Oro. [pret/pokeemerald](https://github.com/pret/pokeemerald), para Esmeralda. [pret/pmd-red](https://github.com/pret/pmd-red) y la comunidad de [RetroAchievements](https://retroachievements.org/game/2816), para Mystery Dungeon.
+Guías de fans, gratuitas y sin relación con los autores de los juegos ni con RetroAchievements. Los juegos y sus imágenes son de sus dueños.

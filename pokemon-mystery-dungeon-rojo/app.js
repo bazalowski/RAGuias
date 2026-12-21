@@ -34,7 +34,7 @@ const TAG={m:['Se puede fallar','m'],d:['Dinero',''],s:['Guardado','']};
 const TIPO={p:'Progreso',w:'Final',m:'Se puede fallar'};
 const go=l=>`<button class="go" data-go="${l.id}">${esc(l.t)} <b class="pt">${l.p}</b></button>`;
 // ---------- marcar
-function setTick(id,v){T[id]=v?Date.now():-Date.now();save();paint();window.JUEGO?.marca(id,v)}
+function setTick(id,v){T[id]=v?Date.now():-Date.now();save();paint();window.PANEL?.marca(id,v)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-id]');if(b){setTick(b.dataset.id,!on(b.dataset.id));return}
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();irLogro(g.dataset.go);return}
@@ -53,10 +53,10 @@ function paint(){
  for(const c of $$('[data-c]')){const ids=c.dataset.c.split(' ');const n=cnt(ids);c.textContent=`${n}/${ids.length}`;const bar=c.closest('.ph,.co,.za')?.querySelector('.bar i');if(bar)bar.style.width=(100*n/ids.length)+'%';c.closest('.ph,.co,.za')?.classList.toggle('ok',n==ids.length)}
  for(const v of $$('.vit button'))v.classList.toggle('on',on(v.dataset.v));
  filtLog(true);filtMaz(true);filtZon(true);
- window.JUEGO?.pinta();
+ window.PANEL?.pinta();
 }
 // ---------- navegación
-const SEC=[['ruta','Partida','flag'],['mazmorras','Mazmorras','stairs'],['logros','Logros','cup'],['amigos','Amigos','heart'],['jefes','Jefes','sword'],['trucos','Trucos','book']];
+const SEC=[['ruta','Ruta','flag'],['mazmorras','Mazmorras','stairs'],['logros','Logros','cup'],['amigos','Amigos','heart'],['jefes','Jefes','sword'],['trucos','Trucos','book']];
 const ICO={ // 8x8 en píxeles: cada fila, '.' vacío, letra = color
  flag:['.a......','.abbbb..','.abbbbb.','.abbbb..','.a......','.a......','.a......','aaa.....'],
  stairs:['......aa','......ab','....aaab','....abbb','..aaabbb','..abbbbb','aaabbbbb','abbbbbbb'],
@@ -146,21 +146,13 @@ R.trucos=()=>{
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({T,P})],{type:'application/json'}));a.download='PMD_Red_progreso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function imp(e){const f=(e.target.files||[])[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);for(const k in j.T||{})if(Math.abs(j.T[k])>Math.abs(T[k]||0))T[k]=j.T[k];save();paint();alert('Progreso cargado.')}catch(x){alert('Ese archivo no es un progreso de esta guía.')}});e.target.value=''}
 if(!OK){$('#ns').hidden=false;$('#nsg').onclick=exp;$('#nsc').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=imp;i.click()}}
-const CARAS=[['Pikachu'],['Skarmory'],['Zapdos'],['Ninetales'],['Rayquaza'],['Kyogre'],['Jirachi'],['Wigglytuff'],['Pelipper'],['Alakazam'],['Snorlax']];
 if(!$('#s-ruta').dataset.ok){R.ruta();$('#s-ruta').dataset.ok=1}
 show();
-const SPR=(n,s)=>{const i=(X.SX[n]||[])[0]??X.MS[n],q=48*s;return `<i class="spr" style="width:${q}px;height:${q}px;margin:0;background-size:${960*s}px auto;background-position:${-(i%20)*q}px ${-Math.floor(i/20)*q}px" aria-hidden="true"></i>`};
-window.GUIA={juego:'pmd',T:()=>T,P,on,save,setTick,L,esc,ins,filtra:()=>filtLog(),titulo:'Equipo de rescate',medallas:[],
- comps:['Bulbasaur','Charmander','Squirtle','Pikachu','Chikorita','Cyndaquil','Totodile','Treecko','Torchic','Mudkip'],nombreC:n=>n,evo:n=>X.EV[n]||null,spr:SPR,celda:n=>(X.SX[n]||[])[0]??X.MS[n],
- etapas:RUTA.map((f,i)=>({t:f.t,cara:(CARAS[i]||['Pikachu']).map(n=>SPR(n,1)).join(''),p:f.s.map((s,j)=>{const l=s[2]?LI[s[2]]:null;return {id:l?l.id:`r${i}_${j}`,t:s[0]||(l?l.d:''),m:s[1]=='m',x:l?`<button class="lb" data-go="${l.id}" aria-label="Ver el logro ${esc(l.t)}" title="${esc(l.t)}">${ins(l)}</button>${l.z&&l.g!='a'?`<button class="go" data-maz="${l.z}">Mazmorra</button>`:''}`:''}})})),
- filas:[['Mazmorras',MZ.map(m=>'d-'+m.k)],['Reclutados',[...new Set(ZN.flatMap(z=>z.s.map(sid)))]]],
- marcas:[...new Set([...RUTA.flatMap((f,i)=>f.s.map((s,j)=>s[2]?null:`r${i}_${j}`)).filter(Boolean),...MZ.map(m=>'d-'+m.k),...ZN.flatMap(z=>z.s.map(sid))])],
- cuenta:l=>{const z=l.g=='a'&&ZN.find(z=>z.n==l.z);return z&&z.s.length>1?[cnt(z.s.map(sid)),z.s.length]:null},ver:l=>irLogro(l.id),
- nombre:id=>{const m=/^d-(.*)/.exec(id),r=/^r(\d+)_(\d+)$/.exec(id);if(m)return MZ.find(q=>q.k==m[1])?.n+' despejada';if(r)return RUTA[r[1]]?.s[r[2]]?.[0];for(const z of ZN)for(const s of z.s)if(sid(s)==id)return s;return null},
- rangos:[['Bronce',50,'#d9955b'],['Plata',500,'#c9d3df'],['Oro',1500,'#f6cf3e'],['Platino',3000,'#bfe3ea'],['Diamante',7500,'#8fd0ff'],['Lucario',15000,'#6f9dff']],
- rango:f=>{const R=window.GUIA.rangos,q=f*15000;let i=-1;R.forEach((r,k)=>{if(q>=r[1]-1e-6)i=k});return {i,n:i<0?'normal':R[i][0],c:[['#f4f9ff','#e2eefb','#9cc4ec','#3f74b5','#2a5288'],['#fff6ee','#f8e6d6','#e2a878','#a8683a','#7a4a26'],['#f7f9fc','#e8edf3','#c9d3df','#8c99aa','#657184'],['#fffbe8','#fbf0bd','#f3d04a','#b98a12','#8a650a'],['#f3fcfd','#dcf3f6','#a9dbe4','#4f97a6','#34707d'],['#eef9ff','#d3edff','#8fd0ff','#3c86c0','#28618f'],['#eef3ff','#d6e2ff','#7ea6ff','#3b5fc0','#2a458f']][i+1]}},
- reglas:'Los rangos son los del juego y piden la misma proporción: allí hacen falta 15.000 puntos para Lucario y aquí, todos los de RetroAchievements.'};
+window.GUIA={juego:'pmd',on,save,setTick,P,L,esc,ins,filtra:()=>filtLog(),
+ etapas:RUTA.map((f,i)=>({t:f.t,p:f.s.map((s,j)=>{const l=s[2]?LI[s[2]]:null;return {id:l?l.id:`r${i}_${j}`,t:s[0]||(l?l.d:'')}})})),
+ filas:[['Mazmorras','mazmorras',MZ.map(m=>'d-'+m.k)],['Reclutados','amigos',[...new Set(ZN.flatMap(z=>z.s.map(sid)))]]],
+ cuenta:l=>{const z=l.g=='a'&&ZN.find(z=>z.n==l.z);return z&&z.s.length>1?[cnt(z.s.map(sid)),z.s.length]:null},ver:l=>irLogro(l.id)};
 paint();
-if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol=='https:'&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 

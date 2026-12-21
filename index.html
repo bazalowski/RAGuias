@@ -1,44 +1,51 @@
 <!DOCTYPE html>
-<html lang="es" data-juego="oro">
+<html lang="es" data-juego="portada">
 <head>
 <meta charset="utf-8">
-<title>Elige partida: guías al 100% de RetroAchievements</title>
-<meta name="description" content="Guías interactivas en español para completar juegos al 100% en RetroAchievements. Tu progreso, tu compañero y tu siguiente paso en cada juego.">
+<title>Guías al 100 % de RetroAchievements</title>
+<meta name="description" content="Guías interactivas en español para sacar el platino y completar juegos al 100 % en RetroAchievements.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17213d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="comun/img/icono-192.png">
 <link rel="apple-touch-icon" href="comun/img/icono-192.png">
-<link rel="stylesheet" href="comun/base.css?v=3020c23a">
+<link rel="stylesheet" href="comun/base.css?v=ca935220">
+<link rel="stylesheet" href="comun/temas.css?v=ca935220">
 </head>
 <body class="sel">
 <main>
-  <div class="top"><div><h1>Elige partida</h1><p id="sub"></p></div><div class="glob" id="glob"></div></div>
-  <div class="ranuras" id="ra"></div>
-  <footer><p>El progreso se guarda en este navegador. Para llevarlo a otro dispositivo, abre la guía, ve a Trucos y guarda tu progreso en un archivo.</p><p>Guías de fans, gratuitas y sin relación con Nintendo, Game Freak, Chunsoft ni RetroAchievements. Pokémon, sus mapas y sus imágenes son de sus dueños.</p></footer>
+  <div class="top"><div><h1>Guías al 100 %</h1><p>Rutas, mapas y listas para sacar todos los logros de RetroAchievements.</p></div><p id="glob"></p></div>
+  <div class="cat" id="cat"></div>
+  <div id="ra"></div>
+  <footer><p>Tu progreso se guarda en este navegador. Para llevarlo a otro dispositivo, guárdalo en un archivo y cárgalo allí.</p><p class="mud"><button class="btn" id="gua">Guardar mi progreso</button> <button class="btn s" id="car">Cargar progreso</button><input type="file" id="fic" accept=".json,application/json" hidden> <span id="msg" role="status"></span></p><p>Guías de fans, gratuitas y sin relación con los autores de los juegos ni con RetroAchievements. Los juegos, sus mapas y sus imágenes son de sus dueños.</p></footer>
 </main>
-<script src="comun/juegos.js?v=3020c23a"></script>
+<script src="comun/juegos.js?v=ca935220"></script>
+<script src="comun/descarga.js?v=ca935220"></script>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>n.toLocaleString('es-ES');
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const J=JUEGOS.map(j=>{const T=lee(j.key)?.T||{},r=lee('ragu.'+j.k)||{},ids=Object.keys(j.pts),h=ids.filter(i=>T[i]>0),v=Object.values(T).filter(x=>x>0);
-  return {...j,r,N:ids.length,P:ids.reduce((s,i)=>s+j.pts[i],0),n:h.length,p:h.reduce((s,i)=>s+j.pts[i],0),u:v.length?Math.max(...v):0}});
-const hay=J.some(j=>j.u);J.sort((a,b)=>b.u-a.u);
-const cel=(j,i,z)=>{const [c,q]=j.hoja,s=q*z;return `<i style="width:${s}px;height:${s}px;background:url(${j.dir}/img/pokemon.webp) ${-(i%c)*s}px ${-Math.floor(i/c)*s}px/${c*s}px auto no-repeat"></i>`};
+const J=JUEGOS.map(j=>{const T=lee(j.key)?.T||{},r=lee('ragu.'+j.k)||{},ids=Object.keys(j.pts),n=ids.filter(i=>T[i]>0).length,v=Object.values(T).filter(x=>x>0);
+  return {...j,r,n,N:ids.length,u:v.length?Math.max(...v):0,g:n==ids.length?2:v.length?0:1}});
 const cuando=t=>{const a=new Date(t),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);const d=Math.round((h-a)/864e5);return d<=0?'hoy':d==1?'ayer':d<31?`hace ${d} días`:'el '+new Date(t).toLocaleDateString('es-ES')};
-const arte=j=>j.desfile?`<div class="desf">${j.desfile.map((c,i)=>cel(j,c,2).replace('style="',`style="left:calc(${(i%6)*16+(i>5?5:1)}% - 8px);`)).join('')}</div>`:`<img src="comun/img/portada-${j.dir.replace('pokemon-','')}.webp" alt="">`;
-document.getElementById('ra').className='ranuras'+(hay?' hay':'');
-document.getElementById('ra').innerHTML=J.map((j,i)=>{const r=j.r,emp=j.u>0,fin=j.n==j.N;
-  return `<article class="ran win ${i?'':'ult'}" data-juego="${j.k}"><div class="arte">${arte(j)}${emp&&r.nv?`<div class="com">${r.c!=null?cel(j,r.c,j.hoja[1]==48?2:1.5):''}<div class="pla"><div class="lin"><span>${esc(r.cn||'Nivel')}</span><span>Nv. ${r.nv}</span></div><div class="exp"><i style="width:${r.r*100}%"></i></div></div></div>`:''}</div>
-  <div class="cue"><h2>${esc(j.t)}</h2><p class="mut">${j.c}${emp?`, jugado ${cuando(j.u)}`:''}</p><p class="num"><span><b>${j.n}</b>/${j.N} logros</span><span><b>${num(j.p)}</b>/${num(j.P)} puntos</span></p>
-  <p class="sig">${fin?'<b>Completado al 100 %.</b> ¡Enhorabuena!':emp&&r.q?`<b>${esc(r.e)}.</b> ${esc(r.q)}`:esc(j.d)}</p>
-  <div class="pie"><a class="btn oro" href="${j.dir}/${emp?'#ruta':''}">${fin?'Ver partida':emp?'Continuar':'Empezar'}</a><a href="${j.dir}/${j.un}" download>Descargar</a></div></div></article>`}).join('');
-const n=J.reduce((s,j)=>s+j.n,0),N=J.reduce((s,j)=>s+j.N,0),p=J.reduce((s,j)=>s+j.p,0),P=J.reduce((s,j)=>s+j.P,0),nom=J.find(j=>j.r.jn)?.r.jn;
-document.getElementById('sub').textContent=hay?`${nom?nom+', aquí':'Aquí'} tienes tus partidas. La última que tocaste va primero.`:'Guías al 100 % para RetroAchievements. Marca lo que haces, sube de nivel a tu compañero y no pierdas ningún logro.';
-document.getElementById('glob').innerHTML=`<div class="lin"><span>${n}/${N} logros</span><span>${num(p)}/${num(P)} puntos</span></div><div class="exp" role="img" aria-label="${Math.round(p/P*100)} % de todos los puntos"><i style="width:${p/P*100}%"></i></div>`;
-if(hay)document.documentElement.dataset.juego=J[0].k;
-if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const tarjeta=j=>{const r=j.r,emp=j.g==0,h=`${j.dir}/${emp?'#ruta':''}`;
+  return `<article class="jg" data-juego="${j.k}"><a href="${h}"><div class="arte"><img src="${esc(j.img)}" alt="" loading="lazy"${j.liso?' style="image-rendering:auto"':''}></div><div class="txt"><h3>${esc(j.t)}</h3><p class="mut">${esc(j.c)}${emp?`, última vez ${cuando(j.u)}`:''}</p>${j.g==1?`<p class="num"><b>${j.N}</b> logros</p>`:`<div class="bar"><i style="width:${j.n/j.N*100}%"></i></div><p class="num"><b>${j.n}/${j.N}</b> logros${r.b&&j.g==0?', superado':''}</p>`}<p class="sg">${emp&&r.q?`<b>Siguiente:</b> ${esc(r.q)}`:esc(j.d)}</p></div></a><div class="pie"><a class="ab" href="${h}">${['Continuar','Empezar','Ver guía'][j.g]}</a><a href="#" data-dir="${j.dir}/">Descargar</a></div></article>`};
+const CO=[...new Set(J.map(j=>j.c))].sort();
+$('cat').innerHTML=`<input type="search" id="bq" placeholder="Buscar un juego" aria-label="Buscar un juego">${CO.length>1?`<select id="bc" aria-label="Consola"><option value="">Todas las consolas</option>${CO.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}`;
+function dibuja(){const q=nor($('bq').value),c=$('bc')?.value||'',l=J.filter(j=>(!q||nor(j.t+' '+j.c).includes(q))&&(!c||j.c==c));
+ $('ra').innerHTML=[['En curso',0,(a,b)=>b.u-a.u],['Sin empezar',1,(a,b)=>a.t.localeCompare(b.t,'es')],['Platinos',2,(a,b)=>b.u-a.u]].map(([t,g,o])=>{const m=l.filter(j=>j.g==g).sort(o);return m.length?`<section class="gru"><h2>${t} <span>${m.length}</span></h2><div class="jgs">${m.map(tarjeta).join('')}</div></section>`:''}).join('')||'<p class="card" style="margin-top:20px">Ningún juego con ese nombre.</p>'}
+$('bq').oninput=dibuja;if($('bc'))$('bc').onchange=dibuja;dibuja();
+$('glob').innerHTML=`<b>${J.reduce((s,j)=>s+j.n,0)}/${J.reduce((s,j)=>s+j.N,0)}</b> logros, <b>${J.filter(j=>j.g==2).length}/${J.length}</b> platinos`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dir]');if(a){e.preventDefault();descargaGuia(a.dataset.dir,a)}});
+// llevarse el progreso de todos los juegos: a otro dispositivo o a otra dirección web
+$('gua').onclick=()=>{const d={};for(const j of JUEGOS)for(const k of [j.key,'ragu.'+j.k]){const v=lee(k);if(v)d[k]=v}
+ if(!Object.keys(d).length)return $('msg').textContent='Todavía no hay nada que guardar.';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({partidas:1,datos:d})],{type:'application/json'}));a.download=`mi-progreso-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('msg').textContent='Guardado en Descargas.'};
+$('car').onclick=()=>$('fic').click();
+$('fic').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(x.partidas!=1)throw 0;
+ for(const j of JUEGOS){const n=x.datos[j.key];if(!n)continue;const v=lee(j.key)||{},T=v.T||{};for(const i in n.T||{})if(Number.isFinite(n.T[i])&&Math.abs(n.T[i])>Math.abs(T[i]||0))T[i]=n.T[i];
+  localStorage.setItem(j.key,JSON.stringify({T,P:{...n.P,...v.P}}));const r='ragu.'+j.k;if(x.datos[r])localStorage.setItem(r,JSON.stringify(x.datos[r]))}
+ location.reload()}catch(z){$('msg').textContent='Ese archivo no es de tu progreso en estas guías.'}};
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

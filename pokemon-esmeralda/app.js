@@ -35,7 +35,7 @@ const ins=l=>`<img class="ins" data-l="${l.n}" src="${RAB}${l.b}${on(l.id)?'':'_
 // si la insignia no carga (sin internet), se dibuja la figura de reserva
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.dataset.l)return;const [t,v]=L[i.dataset.l-1].f.split(':'),c=t=='p'?20:8,n=t=='p'?v-1:G.t.indexOf(v),im=new Image;im.onload=()=>{const q=document.createElement('canvas');q.width=q.height=64;q.getContext('2d').drawImage(im,n%c*64,(n/c|0)*64,64,64,0,0,64,64);i.dataset.v='a'+i.dataset.l;i.classList.toggle('on',on('a'+i.dataset.l));i.removeAttribute('data-l');i.style.imageRendering='pixelated';i.src=q.toDataURL()};im.src=U(`img/${t=='p'?'pokemon':'entrenadores'}.webp`)},true);
 // ---------- marcar
-function setTick(id,v){PEND=true;T[id]=v?Date.now():-Date.now();save();push(id);paint();window.JUEGO?.marca(id,v)}
+function setTick(id,v){PEND=true;T[id]=v?Date.now():-Date.now();save();push(id);paint();window.PANEL?.marca(id,v)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)setTick(b.dataset.id,!on(b.dataset.id))});
 const LISTS={};
 RUTA.forEach((f,i)=>LISTS['r'+i]=()=>f.s.map((_,j)=>({id:`r${i}_${j}`})));
@@ -58,10 +58,10 @@ function paint(){
  for(const el of $$('[data-c]')){const l=LISTS[el.dataset.c]?.()||[],c=cnt(l);if(el.classList.contains('bar'))el.firstChild.style.width=(l.length?c/l.length*100:0)+'%';else el.textContent=l.length?`${c}/${l.length}`:''}
  for(const b of $$('.wp')){const l=LISTS[b.dataset.zz]?.()||[];b.classList.toggle('ok',l.length&&cnt(l)==l.length)}
  if(W)pinta();
- window.JUEGO?.pinta();
+ window.PANEL?.pinta();
 }
 // ---------- navegación
-const TB=[['ruta','Partida'],['zonas','Mapa'],['logros','Logros'],['dex','Pokédex'],['combates','Combates'],['trucos','Trucos']];
+const TB=[['ruta','Ruta'],['zonas','Mapa'],['logros','Logros'],['dex','Pokédex'],['combates','Combates'],['trucos','Trucos']];
 $('.rail').innerHTML=TB.map(t=>`<a href="#${t[0]}">${fg(G.ic[t[0]])}${t[1]}</a>`).join('');
 // ---------- Ruta
 const cara=(c,s)=>c[0]=='p'?pk(+c.slice(2),s):tn(c.slice(2),s);
@@ -326,7 +326,7 @@ function merge(m){let c=false;for(const i in m){const v=+m[i];if(Number.isFinite
 (async()=>{try{const u=await window.claude?.use?.('user'),d=await window.claude?.use?.('db');if(!u||!d)return;const id=await u.id();if(!id)return;UID=id;DB=d;
  d.collection('data/users/'+id).onSnapshot(s=>{for(const x of s.docs)merge(x.data().m||{});$('#sync').textContent='Sincronizado'},()=>{$('#sync').textContent='Guardado en este navegador'});
  for(const i in T)dirty.add(cat(i));if(dirty.size)flush()}catch(e){}})();
-window.GUIA={juego:'esmeralda',T:()=>T,P,on,save,setTick,L,K,E,C,M,SETS,LISTS,RUTA,CARA,cara,pk,ins,esc,logroDe,irLogro,filtra:fL};
+window.GUIA={juego:'esmeralda',on,save,setTick,P,L,esc,ins,C,SETS,RUTA,irLogro,filtra:fL};
 show();paint();
-if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol=='https:'&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
