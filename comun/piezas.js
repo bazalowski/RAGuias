@@ -10,7 +10,7 @@ const linea=(s,ref)=>{const h=[],g=x=>x==null?null:(h.push(x),`\u0001${h.length-
  .replace(/\[([^\]|]+)\]\(((?:https:\/|#)[^\s)]+)\)/g,(m,t,u)=>`<a href="${u}"${u[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a>`)
  .replace(/([«‹])([^»›]+)[»›]/g,(m,a,t)=>g(ref?.('logro',des(t),a=='«'))??m)
  .replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g,(m,t,n)=>g(ref?.('cosa',des(n||t),des(t)))??t)
- .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_]+)_/g,'$1<i>$2</i>').replace(/\u0001(\d+)\u0002/g,(m,i)=>h[i])};
+ .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_]+)_/g,'$1<i>$2</i>').replace(/([(“]?)\u0001(\d+)\u0002([.,;:)”!?]*)/g,(m,a,i,z)=>a||z?`<span class="nw">${a}${h[i]}${z}</span>`:h[i])};
 // un trozo de texto entero. bloque(nombre) dibuja las líneas «@ Nombre»
 function md(t,ref,bloque){const o=[],l=String(t??'').trim().split('\n');let i=0;const L=s=>linea(s,ref);
  while(i<l.length){const x=l[i].trim();
