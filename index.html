@@ -9,8 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="comun/img/icono-192.png">
 <link rel="apple-touch-icon" href="comun/img/icono-192.png">
-<link rel="stylesheet" href="comun/base.css?v=cfd68db1">
-<link rel="stylesheet" href="comun/temas.css?v=cfd68db1">
+<link rel="stylesheet" href="comun/base.css?v=0a4a1792">
+<link rel="stylesheet" href="comun/temas.css?v=0a4a1792">
 </head>
 <body class="sel">
 <main>
@@ -19,18 +19,18 @@
   <div id="ra"></div>
   <footer><p>Tu progreso se guarda en este navegador. Para llevarlo a otro dispositivo, guárdalo en un archivo y cárgalo allí.</p><p class="mud"><button class="btn" id="gua">Guardar mi progreso</button> <button class="btn s" id="car">Cargar progreso</button><input type="file" id="fic" accept=".json,application/json" hidden> <span id="msg" role="status"></span></p><p>Guías de fans, gratuitas y sin relación con los autores de los juegos ni con RetroAchievements. Los juegos, sus mapas y sus imágenes son de sus dueños.</p></footer>
 </main>
-<script src="comun/juegos.js?v=cfd68db1"></script>
-<script src="comun/descarga.js?v=cfd68db1"></script>
+<script src="comun/juegos.js?v=0a4a1792"></script>
+<script src="comun/descarga.js?v=0a4a1792"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const J=JUEGOS.map(j=>{const T=lee(j.key)?.T||{},r=lee('ragu.'+j.k)||{},ids=Object.keys(j.pts),n=ids.filter(i=>T[i]>0).length,v=Object.values(T).filter(x=>x>0);
+const J=JUEGOS.map(j=>{const T=lee(j.key)?.T||{},r=(x=>x?.h?x:{b:x?.b})(lee('ragu.'+j.k)),ids=Object.keys(j.pts),n=ids.filter(i=>T[i]>0).length,v=Object.values(T).filter(x=>x>0);
   return {...j,r,n,N:ids.length,u:v.length?Math.max(...v):0,g:n==ids.length?2:v.length||r.e?0:1}});
 const cuando=t=>{const a=new Date(t),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);const d=Math.round((h-a)/864e5);return d<=0?'hoy':d==1?'ayer':d<31?`hace ${d} días`:'el '+new Date(t).toLocaleDateString('es-ES')};
 // cada juego: su mapa, qué trae la guía y por dónde ibas
 const ficha=j=>{const r=j.r,emp=j.g==0||!!r.q||!!r.e,h=`${j.dir}/${r.h||'#ruta'}`;
-  return `<article class="jg" data-juego="${j.k}"><a class="arte" href="${h}" tabindex="-1" aria-hidden="true"><img src="${esc(j.img)}" alt="" loading="lazy"${j.liso?' style="image-rendering:auto"':''}></a><div class="txt"><h3><a href="${h}">${esc(j.t)}</a></h3><p class="dat">${esc(j.c)}, ${j.N} logros${j.n?`. Llevas ${j.n}${j.u?`, última vez ${cuando(j.u)}`:''}`:''}</p>${j.n?`<div class="bar"><i style="width:${j.n/j.N*100}%"></i></div>`:''}<p>${esc(j.d)}</p><p class="pie"><a class="ab" href="${h}">${j.g==2?'Abrir la guía':emp&&(r.q||r.e)?`Seguir en ${esc(r.q||r.e)}`:'Leer la guía'}</a><a href="#" data-dir="${j.dir}/">Descargar</a></p></div></article>`};
+  return `<article class="jg" data-juego="${j.k}"><a class="arte" href="${h}" tabindex="-1" aria-hidden="true"><img src="${esc(j.img)}" alt="" loading="lazy"${j.liso?' style="image-rendering:auto"':''}></a><div class="txt"><h3><a href="${h}">${esc(j.t)}</a></h3><p class="dat">${esc(j.c)}, ${j.N} logros${j.n?`. Llevas ${j.n}${j.u?`, última vez ${cuando(j.u)}`:''}`:''}</p>${j.n?`<div class="bar"><i style="width:${j.n/j.N*100}%"></i></div>`:''}<p>${esc(j.d)}</p><p class="pie"><a class="ab" href="${h}">${j.g==2?'Abrir la guía':emp&&(r.q||r.e)?`Seguir en ${esc(r.q||r.e)}`:j.n?'Seguir con la guía':'Leer la guía'}</a><a href="#" data-dir="${j.dir}/">Descargar</a></p></div></article>`};
 const CO=[...new Set(J.map(j=>j.c))].sort();
 $('cat').hidden=J.length<6;$('cat').innerHTML=`<input type="search" id="bq" placeholder="Buscar un juego" aria-label="Buscar un juego">${CO.length>1?`<select id="bc" aria-label="Consola"><option value="">Todas las consolas</option>${CO.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}`;
 function dibuja(){const q=nor($('bq').value),c=$('bc')?.value||'',l=J.filter(j=>(!q||nor(j.t+' '+j.c).includes(q))&&(!c||j.c==c));
