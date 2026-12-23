@@ -1,270 +1,117 @@
-// Contenido escrito de la guía. Cada paso: [texto, etiquetas, zona]
-// etiquetas: m = perdible, d = depende del día u hora, l = da logro
-window.RUTA = [
-{t:'Antes de empezar', s:[
- ['Usa la ROM inglesa «Gold Version (USA, Europe)». También vale la alemana. La española no está enlazada al set y no da logros.','',''],
- ['Núcleo Gambatte o mGBA, hardcore activado ANTES de cargar el juego. Comprueba que sale el aviso de RetroAchievements al arrancar.','m',''],
- ['OPTION → BATTLE STYLE: SET. Los 16 logros de gimnasio con nivel máximo lo exigen. Pon también TEXT SPEED: FAST.','m',''],
- ['Pon en el reloj del juego la hora y el día reales: hay eventos por día de la semana y por la noche.','d',''],
- ['Guarda siempre dentro del juego (los estados no se pueden cargar en hardcore). Guarda antes de cada líder: si alguien sube de más, reinicias.','','']
-]},
-{t:'Pueblo Primavera → Ciudad Malva', s:[
- ['Elige inicial. Recomendado Cyndaquil: ayuda contra Bugsy, Jasmine y Erika, y Typhlosion puede hacer en solitario la Liga y a Red.','','z01'],
- ['Ponle nombre al rival cuando te lo pregunte el policía en el laboratorio. «Be Nice»','l',''],
- ['Deja que mamá te guarde dinero: al pasar de 15 000 ahorrados te compra una Moon Stone (necesitas 4).','',''],
- ['Limpia Rutas 29, 30 y 31: entrenadores, objetos y ocultos.','','z02'],
- ['Captura un Bellsprout (Ruta 31 o 32) y cámbialo por Onix en una casa de Malva. «Rocky Balboa»','l','z03'],
- ['Torre Bellsprout: gana a los 7 sabios. El último te da Flash.','','z03'],
- ['Gimnasio: primero Abe y Rod, luego Falkner con tus activos a nv. 9 o menos. «Gale Force Winds»','ml','z03'],
- ['Recoge el huevo del ayudante de Elm en el Centro Pokémon y llévalo en el equipo hasta que nazca. «It Kept the Shell»','l',''],
- ['Cuando nazca Togepi, enséñaselo a Elm: te da la Everstone.','','z01']
-]},
-{t:'Ruta 32 → Pueblo Azalea', s:[
- ['Ruta 32: 8 entrenadores, Miracle Seed (tras recoger el huevo) y Old Rod en el Centro Pokémon.','','z04'],
- ['Ruinas Alfa: resuelve el puzle de Kabuto y empieza a capturar Unown de la A a la K.','','z04'],
- ['Cueva Unión 1F y B1F: 5 entrenadores, objetos y TM39 Swift.','','z05'],
- ['Pozo Slowpoke: los 4 reclutas Rocket. «Rocket Slowpoke»','ml','z06'],
- ['Gimnasio de Azalea: las gemelas y los 3 cazabichos ANTES de Bugsy. Al ganarle se dan por vencidos y los pierdes. Máximo nv. 16. «Crawling in My Skin»','ml','z06'],
- ['Kurt: dale un Apricorn (árboles de Azalea, Ruta 37 y Ruta 42) y vuelve al día siguiente. «Kurt’s Balls»','dl','z06'],
- ['Encinar: devuelve el Farfetch’d (te dan Cut y, al volver a hablar, Charcoal), TM02 Headbutt y los 3 ocultos.','','z07']
-]},
-{t:'Ciudad Trigal', s:[
- ['Ruta 34: 6 entrenadores. El Officer Keith solo lucha de noche. Las 3 Cooltrainer quedan para cuando tengas Surf.','d','z07'],
- ['Captura un Drowzee (Ruta 34) y cámbialo por Machop en el centro comercial, 5F. Es hembra: inmune al Attract de la Miltank. «Mr. Muscle»','l','z08'],
- ['Subterráneo: 4 entrenadores, Coin Case y los 3 ocultos. Peluqueros: mayor mar/jue/sáb, menor dom/mié/vie. «Dad Got Me That Fade»','dl','z08'],
- ['Casino: Abra por 200 fichas. Centro comercial 5F: TM de Ice, Fire y ThunderPunch para él (3000 cada una).','','z08'],
- ['Gimnasio: gana a las 4 entrenadoras ANTES de Whitney. Máximo nv. 20. «A Normal Brat»','ml','z08'],
- ['Tras ganar a Whitney se pone a llorar: habla con la chica de la puerta y vuelve a por la medalla. El logro salta con la medalla.','l','z08'],
- ['Torre Radio 1F: acierta el concurso para la tarjeta de radio. La necesitas para despertar a Snorlax.','','']
-]},
-{t:'Parque Nacional → Ciudad Iris', s:[
- ['Deja un hueco en el equipo: el guardia entre Trigal y la Ruta 35 te da a Kenya, el Spearow con carta. «A Little Baby Pigeon»','l','z09'],
- ['Lleva la carta de Kenya al dormilón de la Ruta 31: te da TM50 Nightmare (se queda el Spearow).','','z02'],
- ['Ruta 35: Bryan no te reta solo, háblale. El Officer Dirk solo de noche.','d','z09'],
- ['Parque Nacional: 4 entrenadores, Quick Claw y TM28 Dig. Concurso de bichos mar/jue/sáb: gana 2 veces, necesitas 2 Sun Stone.','d','z09'],
- ['Floristería de Trigal → SquirtBottle → CAPTURA a Sudowoodo en la Ruta 36. Solo hay uno y lo necesitas para los 199.','m','z10'],
- ['Rutas 36 y 37: TM08 Rock Smash, las gemelas Ann & Anne y Greg. Aquí están 3 de los Apricorn.','','z10'],
- ['Torre Quemada: Ned y Dick, y los ocultos. Al bajar a B1F liberas a Raikou, Entei y Suicune.','','z11'],
- ['Teatro de danza: las 5 Kimono Girl. Al acabar te dan Surf.','','z11'],
- ['Habla con Bill en el Centro Pokémon de Iris y luego ve a su casa de Trigal con un hueco libre: Eevee. «Wow! Thanks Bill!»','l','z11'],
- ['Gimnasio: 4 entrenadores antes de Morty. Máximo nv. 25. Un Raticate o Furret con TM28 Dig es inmune a casi todo lo suyo. «A Nightmare»','ml','z11']
-]},
-{t:'Vuelta atrás con Surf', s:[
- ['Ruta 34 sur: Irene, Jenn y Kate → Soft Sand. Y la Rare Candy oculta.','','z07'],
- ['Cueva Unión: norte y sur de B1F, y B2F (7 entrenadores y 2 objetos). Los viernes, Lapras en B2F.','d','z05'],
- ['Ruinas Alfa: Psychic Nathan y los otros 3 puzles (ver Trucos → Unown).','','z04'],
- ['Malva: Rare Candy y PP Up por agua, Hyper Potion oculta con Cut. Cerezo: Mystic Water.','','z03'],
- ['Ruta 32: TM05 Roar con Cut. Con Strength, Pozo Slowpoke B2F: TM18 y King’s Rock.','','z04']
-]},
-{t:'Ciudad Olivo y Ciudad Orquídea', s:[
- ['Rutas 38 y 39: 9 entrenadores. Granja Mu-Mu: 7 Berry a la Miltank enferma → TM13 Snore.','','z12'],
- ['Olivo: Strength en la cafetería, Good Rod, y cambia un Krabby por Voltorb. «A Shocking Swap»','l','z13'],
- ['Faro: 9 entrenadores repartidos en 4 plantas, y sus objetos. Habla con Jasmine arriba.','','z13'],
- ['Rutas 40 y 41: 14 nadadores. Rodea bien el agua, es donde más se escapan.','','z14'],
- ['Orquídea: Shuckle de regalo. «I Did It for the Easy Pokedex Entry». Ocultos en rocas con Rock Smash. Compra la SecretPotion.','l','z15'],
- ['Gimnasio: 4 Blackbelt antes de Chuck. Máximo nv. 30. Su mujer, fuera, te da Fly. «One Inch Punch»','ml','z15'],
- ['Da la medicina a Jasmine, pero deja su gimnasio para DESPUÉS de Pryce: su límite es 35 y el de Pryce, 31.','','z13']
-]},
-{t:'Pueblo Caoba y el Lago Furia', s:[
- ['Ruta 42 (3 entrenadores) y la parte accesible de Mt. Mortero.','','z16'],
- ['Ruta 43: 6 entrenadores. Lago Furia: Gyarados rojo (captúralo, es perfecto para las MO) y habla con Lance.','','z17'],
- ['Guarida Rocket B1F: pasa por delante de las 5 ESTATUAS. Cuentan como entrenadores y desaparecen. No pulses el interruptor secreto antes.','m','z18'],
- ['Guarida Rocket: además Jed, el recluta de arriba a la izquierda y los 3 de B2F, uno de ellos escondido. Revisa la lista antes de los Electrode.','m','z18'],
- ['Apaga los 3 Electrode con Lance. «Rocket Rage». Te da Whirlpool.','l','z18'],
- ['Gimnasio de Caoba: 5 entrenadores antes de Pryce. Máximo nv. 31. «Bone Chilling»','ml','z18'],
- ['Vuelve al Lago Furia: aparecen 4 entrenadores nuevos. Con Cut: TM43 y TM10. Guardia de la Ruta 43: TM36.','','z17'],
- ['Ahora sí, Jasmine con máximo nv. 35. «Brazen Bull»','ml','z13']
-]},
-{t:'El Team Rocket toma Trigal', s:[
- ['Con la 7.ª medalla empieza el evento. Torre Radio: limpia 1F, 2F, 3F y 4F ENTERAS. Varios reclutas son opcionales y desaparecen al final.','m','z19'],
- ['El falso director (5F) te da la Basement Key. Subterráneo B2F: 6 entrenadores y el rival.','m','z19'],
- ['Interruptores, contando de derecha a izquierda: 2, 3, 1, 3, 2. Así alcanzas también los 4 objetos.','','z19'],
- ['Almacén: 3 reclutas, TM35 y la Card Key del director.','m','z19'],
- ['Con la Card Key, abre la mitad cerrada de la torre. Repasa la lista de la zona y solo entonces gana al jefe de 5F. «Rocket Radio»','ml','z19'],
- ['El director te da el Rainbow Wing. 3F: TM11 Sunny Day.','','z19'],
- ['Torre Hojalata: 9 objetos y 3 ocultos. Arriba, Ho-Oh nv. 40. Guarda antes: si cae o huyes, adiós. «Sacred Ash»','ml','z20']
-]},
-{t:'Ruta Helada → Ciudad Endrino', s:[
- ['Ruta 44: 7 entrenadores y 2 objetos por agua. Captura un Lickitung para el abuelo de Bill.','','z21'],
- ['Ruta Helada: Waterfall y 6 objetos más. De día hay Jynx (10%): súbela al nv. 35 para cazar a los perros.','d','z21'],
- ['Gimnasio de Endrino: 5 entrenadores antes de Clair. Máximo nv. 40. El logro salta al ganarle en el gimnasio. «Mythical Beasts»','ml','z22'],
- ['Guarida Dragón: Dragon Fang, 3 ocultos y la medalla. «Training Dragon»','l','z22'],
- ['Cambia un Dragonair HEMBRA por Rhydon en una casa de Endrino. «No… I’d Rather Have the Dragonair»','l','z22'],
- ['Elm te da la Master Ball por las 8 medallas. Guárdala para Raikou.','','z01'],
- ['Rutas 45 y 46 (10 entrenadores) y las dos mitades de la Cueva Oscura: Blackglasses, TM13 y ocultos.','','z23'],
- ['Mt. Mortero completo con Waterfall. Kiyo, en B1F, te regala a Tyrogue si llevas un hueco. «The Chad Tyrogue»','l','z16'],
- ['Islas Remolino: 10 objetos y 3 ocultos.','','z24'],
- ['Los 7 hermanos de la semana, uno cada día (ver Logros → Calendar Man).','dl','']
-]},
-{t:'La Liga Pokémon', s:[
- ['Ruta 27 y Cataratas Tohjo: Moon Stone, TM22 con Whirlpool y TM37 si tu primer Pokémon tiene 150 de amistad.','','z25'],
- ['Rutas 27 y 26: 12 entrenadores. Megan y Jake cuentan para Johto y para Kanto.','','z25'],
- ['Calle Victoria: 5 objetos, entre ellos TM26 Earthquake, 2 ocultos y el rival.','','z25'],
- ['Alto Mando y Lance (nv. 50 como mucho). «Elite Five»','l','']
-]},
-{t:'S.S. Aqua', s:[
- ['Elm te da el S.S. Ticket. Sube al barco en Olivo.','','z01'],
- ['PRIMER VIAJE: gana a los 8 entrenadores antes de que llegue a puerto. No vuelven nunca.','m','z26'],
- ['Encuentra a la nieta en el camarote del capitán: Metal Coat.','','z26'],
- ['Viajes desde Olivo (lunes y viernes): otros 9. Viajes desde Carmín (miércoles y domingos): otros 10.','d','z26']
-]},
-{t:'Kanto, primera vuelta', s:[
- ['Orden por nivel máximo: Janine 39 → Brock 44 → Surge 46 y Erika 46 → Misty 47 → Sabrina 48 → Blaine 50 → Blue 58.','',''],
- ['Haciendo Surf en Carmín salen Tentacruel nv. 35 (10%): con Surf te resuelven a Janine y a Brock sin pasarte.','','z27'],
- ['Carmín: 3 entrenadores y Lt. Surge. Rare Candy del Club de Fans. «Danger, Danger! High Voltage!»','ml','z27'],
- ['Azafrán: 4 entrenadores y Sabrina, TM29 Psychic, Up-Grade, Focus Band en el dojo. «Uri Geller…»','ml','z28'],
- ['Azulona: 4 combates y Erika, Leftovers en la papelera del restaurante, TM03 de noche. «There’s a Boy in My Gym»','mdl','z31'],
- ['Camino de bicis → Fucsia: las 4 falsas Janine antes de la verdadera. «Toxicity»','ml','z32'],
- ['Rutas 12 a 15: 18 entrenadores. En la 13, Chansey (1%) para cambiarlo por Aerodactyl en la Ruta 14. «Wow! A Fossil!»','l','z32'],
- ['Rutas 8, 9 y 10 y Túnel Roca.','','z29']
-]},
-{t:'La Machine Part: el logro que más gente pierde', s:[
- ['1. Central de Energía: habla con el encargado.','','z29'],
- ['2. Gimnasio de Celeste: el recluta Rocket sale corriendo.','','z30'],
- ['3. Ruta 24: GANA AL RECLUTA primero. «Strong Very Much Be You!» pide este orden y además cuenta como entrenador de Kanto.','ml','z30'],
- ['4. Ahora coge la Machine Part, oculta en el agua del gimnasio, y devuélvela: TM07.','','z30'],
- ['Ruta 25: todos los entrenadores y Kevin → Nugget. Misty está al final con su cita; luego vuelve al gimnasio.','','z30'],
- ['Gimnasio de Celeste: 3 nadadores antes de Misty. Máximo nv. 47. «Davy Jones’ Locker»','ml','z30'],
- ['Abuelo de Bill (Ruta 25): enséñale Lickitung, Oddish, Staryu, Growlithe y Pichu. Te da 4 piedras. «Such a Sweet Old Man»','l','z30'],
- ['Lavanda: con la luz de vuelta, EXPN Card en la Torre Radio. Pon la Poké Flauta junto a Snorlax, en Carmín.','',''],
- ['Guarda y CAPTURA a Snorlax (nv. 50). Solo hay uno. Heavy Ball o Ultra Ball dormido. «Big Boy»','ml','z27']
-]},
-{t:'Kanto, segunda vuelta', s:[
- ['Cueva Diglett → Ruta 2 → Plateada: Jerry antes de Brock. Máximo nv. 44. «My Trusty Frying Pan…»','ml','z33'],
- ['Plateada: Silver Wing del anciano, y cambia un Gloom por Rapidash. «My Own Noble Steed»','l','z33'],
- ['Rutas 3 y 4. En Mt. Moon, último combate con el rival. «I Hope You’re Stronger Someday»','l','z33'],
- ['Plaza Mt. Moon, lunes de noche: Moon Stone. Lleva Rock Smash ya en el equipo.','d','z33'],
- ['Paleta: habla con Oak. Ruta 1 y Ciudad Verde: TM42.','','z34'],
- ['Canela: habla con Blue para que vuelva a su gimnasio. Islas Espuma (Ruta 20): Blaine, máximo nv. 50. «Might Want to Put a Burn Heal…»','ml','z34'],
- ['Rutas 19, 20 y 21: 10 nadadores y pescadores.','','z34'],
- ['Ciudad Verde: Blue, máximo nv. 58. Ojo con Lugia y tu principal. «Smell Ya Later!»','ml',''],
- ['Islas Remolino con el Silver Wing: Lugia nv. 70. Guarda antes; Heavy Ball. «Master of Whirlwind»','ml','z24']
-]},
-{t:'Recta final', s:[
- ['Con 16 medallas, Oak abre Mt. Plateado. Ruta 28: TM47 y Rare Candy oculta.','','z35'],
- ['Mt. Plateado: 5 objetos y 4 ocultos. Las salas laterales piden Surf + Waterfall.','','z35'],
- ['Red. El camino hasta él no necesita ninguna MO. «Battle On the Mountain»','l','z35'],
- ['Red con un solo Pokémon en el equipo. «Seeing Red»','l',''],
- ['Alto Mando y Lance con un solo Pokémon. Con Lugia nv. 70 es un paseo. «Five Chumps»','l',''],
- ['Raikou, Entei y Suicune. «Runaway Trio»','ml',''],
- ['Los 26 Unown. «All Unown»','l','z04'],
- ['Pokédex: 199 capturados. «Gotta Catch ’em All - Gold»','ml','']
-]}
-];
-
+// Logros, combates y trucos de la guía. La ruta está en ruta.md.
 // id, título, puntos, tipo, descripción, cómo, contador
 window.LOGROS = [
 ['Be Nice',1,'p','Ponle nombre a tu nuevo rival.','Cuando vuelves al laboratorio con el huevo, el policía te pregunta cómo se llama.'],
 ['Flying Monk',5,'p','Gana a Falkner y consigue la Zephyr Badge.','Salta junto con el de nivel máximo si cumples.'],
 ['Gale Force Winds',10,'m','Falkner en modo SET con nivel 9 o menos.','Mareep aprende ThunderShock justo al nv. 9. Onix aguanta sus golpes de volador.'],
-['Rocket Slowpoke',5,'p','Derrota al nuevo Team Rocket en el Pozo Slowpoke.','Son 4 reclutas.'],
-['Bug Catcher',5,'p','Gana a Bugsy y consigue la Hive Badge.',''],
+['Rocket Slowpoke',5,'p','Derrota al nuevo Team Rocket en el Pozo Slowpoke.',"Habla con Kurt, en Pueblo Azalea, y baja al pozo. Son cuatro reclutas; salta al vencer al último, que cierra el evento. Gana antes a los otros tres."],
+['Bug Catcher',5,'p','Gana a Bugsy y consigue la Hive Badge.',"Salta con la medalla. Si entras con nadie por encima de 16 y en modo SET, cae a la vez que el siguiente."],
 ['Crawling in My Skin',10,'m','Bugsy en modo SET con nivel 16 o menos.','Scyther es débil ×4 a Roca: Geodude con Rock Throw (nv. 11). También vale Quilava con Ember.'],
 ['Milk Maid',10,'p','Gana a Whitney y consigue la Plain Badge.','Salta al recibir la medalla, no al ganar. Espera a que deje de llorar.'],
 ['A Normal Brat',10,'m','Whitney en modo SET con nivel 20 o menos.','El Machop del intercambio es hembra: inmune al Attract y pega con Low Kick. Sube deprisa, no te pases de 20.'],
-['Friendly Ghost',5,'p','Gana a Morty y consigue la Fog Badge.',''],
+['Friendly Ghost',5,'p','Gana a Morty y consigue la Fog Badge.',"Salta con la medalla. Para sacar a la vez el de abajo, nadie que ataque puede pasar de 25."],
 ['A Nightmare',10,'m','Morty en modo SET con nivel 25 o menos.','Pokémon de tipo Normal con Dig: inmunes a Lick, Night Shade y Shadow Ball. Lleva Awakening contra Hypnosis.'],
-['Karate Island',5,'p','Gana a Chuck y consigue la Storm Badge.',''],
+['Karate Island',5,'p','Gana a Chuck y consigue la Storm Badge.',"Hay que apartar rocas con Strength para llegar a Chuck. Salta con la medalla."],
 ['One Inch Punch',10,'m','Chuck en modo SET con nivel 30 o menos.','Kadabra o un volador. Flaaffy para Poliwrath.'],
-['Iron Maiden',5,'p','Gana a Jasmine y consigue la Mineral Badge.',''],
+['Iron Maiden',5,'p','Gana a Jasmine y consigue la Mineral Badge.',"Jasmine no vuelve al gimnasio hasta que le llevas la SecretPotion de Ciudad Orquídea al Faro. Salta con la medalla."],
 ['Brazen Bull',10,'m','Jasmine en modo SET con nivel 35 o menos.','Quagsire aprende Earthquake justo al nv. 35 y es inmune a Eléctrico. Quilava evoluciona al 36: déjalo en 35.'],
-['Rocket Rage',5,'p','Derrota al Team Rocket en Pueblo Caoba.','Antes, pasa por las 5 estatuas.'],
-['Old Man Winters',5,'p','Gana a Pryce y consigue la Glacier Badge.',''],
+['Rocket Rage',5,'p','Derrota al Team Rocket en Pueblo Caoba.',"Salta al apagar los tres Electrode de la guarida de Pueblo Caoba. Antes, pasa por delante de las cinco estatuas y vence a todos: la guarida se vacía."],
+['Old Man Winters',5,'p','Gana a Pryce y consigue la Glacier Badge.',"El suelo es de hielo y te deslizas hasta chocar. Salta con la medalla."],
 ['Bone Chilling',10,'m','Pryce en modo SET con nivel 31 o menos.','Flaaffy evoluciona a Ampharos al 30: perfecto para Seel y Dewgong. Agua, Fuego o Lucha para Piloswine.'],
 ['Rocket Radio',5,'p','Derrota al Team Rocket en la Torre Radio.','Limpia toda la torre y el subterráneo antes del jefe final.'],
 ['Training Dragon',5,'p','Gana a Clair y consigue la Rising Badge.','La medalla te la da tras la prueba de la Guarida Dragón.'],
 ['Mythical Beasts',10,'m','Clair en su gimnasio, modo SET, nivel 40 o menos.','Salta al ganarle, no con la medalla. Ice Punch para los 3 Dragonair; Kingdra solo recibe daño normal.'],
-['Runaway Trio',25,'m','Captura a Entei, Suicune y Raikou.','Si debilitas a uno, lo pierdes. Ver Trucos → Los tres errantes.'],
+['Runaway Trio',25,'m','Captura a Entei, Suicune y Raikou.','Si debilitas a uno, lo pierdes. El método completo está en Trucos.'],
 ['Sacred Ash',10,'m','Captura a Ho-Oh.','Nv. 40, un solo intento por partida guardada. Duérmelo. La Heavy Ball no le suma nada.'],
 ['All Unown',10,'','Captura los 26 tipos de Unown.','Es el logro con más fallos del set. Si llegas a 26 y no salta, pide desbloqueo manual con tu archivo de guardado.','u'],
 ['Elite Five',10,'w','Gana al Alto Mando y a Lance por primera vez.','Con esto RA da el juego por superado.'],
 ['Five Chumps',25,'','Alto Mando y Campeón con un solo Pokémon en el equipo.','Repetible. Lugia nv. 70 o Typhlosion alto. Los objetos en combate están permitidos.'],
 ['A Little Baby Pigeon',5,'','Consigue un Spearow gratis.','Guardia entre Trigal y la Ruta 35.'],
-['Rocky Balboa',5,'','Cambia un Bellsprout por Onix en Malva.',''],
-['Mr. Muscle',5,'','Cambia un Drowzee por Machop en Trigal.','Centro comercial, 5F.'],
+['Rocky Balboa',5,'','Cambia un Bellsprout por Onix en Malva.',"En una casa de Ciudad Malva. El Bellsprout sale de día en las Rutas 31 y 32. Te dan un Onix llamado Rocky."],
+['Mr. Muscle',5,'','Cambia un Drowzee por Machop en Trigal.',"En la planta 5F del centro comercial. El Drowzee sale en la mitad de los encuentros de la Ruta 34. Recibes a Muscle, un Machop hembra, que es justo lo que necesitas contra Whitney."],
 ['It Kept the Shell',5,'','Incuba el huevo misterioso.','Nace Togepi. Camina con él; el turbo está permitido.'],
 ['Wow! Thanks Bill!',5,'','Consigue el Eevee de Bill.','Habla con él en el Centro Pokémon de Iris y luego ve a su casa en Trigal.'],
 ['A Shocking Swap',5,'','Cambia un Krabby por Voltorb en Olivo.','Krabby: cualquier caña en la costa.'],
-['I Did It for the Easy Pokedex Entry',5,'','Consigue el Shuckle de Orquídea.',''],
+['I Did It for the Easy Pokedex Entry',5,'','Consigue el Shuckle de Orquídea.',"Un hombre de una casa de Ciudad Orquídea teme que le roben y te pide que cuides de su Shuckle. Acepta con un hueco libre en el equipo."],
 ['No... I’d Rather Have the Dragonair',5,'','Cambia un Dragonair por Rhydon en Endrino.','Tiene que ser HEMBRA. No le dejes objetos puestos.'],
 ['The Chad Tyrogue',5,'','Consigue un Tyrogue gratis.','Kiyo, en Mt. Mortero B1F. Necesitas Waterfall y un hueco en el equipo.'],
 ['Dad Got Me That Fade',4,'','Hazle un buen corte de pelo a un Pokémon.','Subterráneo de Trigal. Mayor: mar, jue y sáb. Menor: dom, mié y vie.'],
 ['Kurt’s Balls',5,'','Consigue una Poké Ball nueva de Kurt.','Dale un Apricorn y vuelve al día siguiente.'],
-['Volt Military',5,'','Gana a Lt. Surge y consigue la Thunder Badge.',''],
+['Volt Military',5,'','Gana a Lt. Surge y consigue la Thunder Badge.',"Salta con la medalla. En Carmín, busca los dos interruptores en los cubos de basura: el segundo está al lado del primero."],
 ['Danger, Danger! High Voltage!',10,'m','Lt. Surge en modo SET con nivel 46 o menos.','Quagsire con Earthquake: inmune a todo lo eléctrico.'],
-['Twisted Spoons',5,'','Gana a Sabrina y consigue la Marsh Badge.',''],
+['Twisted Spoons',5,'','Gana a Sabrina y consigue la Marsh Badge.',"El gimnasio de Azafrán son salas unidas por teletransportes. Salta con la medalla."],
 ['Uri Geller Lifted the Ban on My Pokemon',10,'m','Sabrina en modo SET con nivel 48 o menos.','Golpes físicos fuertes: sus defensas son bajas. Umbreon aguanta bien.'],
-['Aromatherapists',5,'','Gana a Erika y consigue la Rainbow Badge.',''],
+['Aromatherapists',5,'','Gana a Erika y consigue la Rainbow Badge.',"Un árbol de Cut tapa la entrada del gimnasio de Azulona. Salta con la medalla."],
 ['There’s a Boy in My Gym',10,'m','Erika en modo SET con nivel 46 o menos.','Ho-Oh recién capturado (nv. 40) la barre. No lo subas de 46.'],
-['Poisonous Ninja',5,'','Gana a Janine y consigue la Soul Badge.',''],
+['Poisonous Ninja',5,'','Gana a Janine y consigue la Soul Badge.',"En el gimnasio de Fucsia hay cuatro entrenadoras disfrazadas de Janine. La de verdad está al fondo. Salta con la medalla."],
 ['Toxicity',10,'m','Janine en modo SET con nivel 39 o menos.','El límite más bajo de Kanto. Kadabra con Psychic (nv. 38 o TM29), Jynx o Tentacruel salvaje nv. 35.'],
-['Watery Love',5,'','Gana a Misty y consigue la Cascade Badge.',''],
+['Watery Love',5,'','Gana a Misty y consigue la Cascade Badge.',"Misty no está hasta que la encuentras al final de la Ruta 25. Vuelve después al gimnasio. Salta con la medalla."],
 ['Davy Jones’ Locker',10,'m','Misty en modo SET con nivel 47 o menos.','Ampharos para todos menos Quagsire, que solo teme a Planta.'],
-['Rock Hard Defense',5,'','Gana a Brock y consigue la Boulder Badge.',''],
+['Rock Hard Defense',5,'','Gana a Brock y consigue la Boulder Badge.',"Se llega por la Cueva Diglett, después de despertar a Snorlax. Salta con la medalla."],
 ['My Trusty Frying Pan Into a Drying Pan!',10,'m','Brock en modo SET con nivel 44 o menos.','Surf con Tentacruel, Quagsire o Lapras.'],
-['Seclusive Flame',5,'','Gana a Blaine y consigue la Volcano Badge.',''],
+['Seclusive Flame',5,'','Gana a Blaine y consigue la Volcano Badge.',"Blaine se ha mudado a una cueva de las Islas Espuma, en la Ruta 20. No hay entrenadores. Salta con la medalla."],
 ['Might Want to Put a Burn Heal on Cinnabar Island',10,'m','Blaine en modo SET con nivel 50 o menos.','Surf. El Snorlax recién capturado tiene justo nv. 50.'],
-['One Time Champ',5,'','Gana a Blue y consigue la Earth Badge.',''],
+['One Time Champ',5,'','Gana a Blue y consigue la Earth Badge.',"Blue está en Isla Canela. Habla con él y vuelve a su gimnasio de Ciudad Verde. Salta con la medalla."],
 ['Smell Ya Later!',10,'m','Blue en modo SET con nivel 58 o menos.','Equipo variado a nv. 52-58. No uses ningún movimiento con Lugia (nv. 70).'],
 ['Master of Whirlwind',5,'m','Captura a Lugia.','Nv. 70. Heavy Ball dormido: unas 4 veces mejor que Ultra Ball.'],
 ['Battle On the Mountain',10,'','Gana a Red.','Mt. Plateado, tras las 16 medallas.'],
-['Seeing Red',25,'','Gana a Red con un solo Pokémon en el equipo.','Repetible. Deja al resto en el PC. Ver Combates → Red.'],
+['Seeing Red',25,'','Gana a Red con un solo Pokémon en el equipo.','Repetible. Deja al resto en el PC. Su equipo está en Combates.'],
 ['Strong Very Much Be You!',5,'m','Gana al recluta de la Ruta 24 y DESPUÉS encuentra la Machine Part.','Si coges la pieza antes, se pierde para siempre.'],
 ['Such a Sweet Old Man',10,'','Enseña al abuelo de Bill todos los Pokémon que pide.','Uno por visita: sal y entra de la casa.','b'],
-['Big Boy',10,'m','Captura al Snorlax de la Cueva Diglett.','Un solo intento. Guarda antes.'],
-['My Own Noble Steed',5,'','Cambia un Gloom por Rapidash en Plateada.',''],
-['I Hope You’re Stronger Someday',5,'','Último combate con tu rival en Mt. Moon.',''],
-['Calendar Man',10,'','Habla con los 7 hermanos de la semana y recibe sus objetos.','','w'],
+['Big Boy',10,'m','Captura al Snorlax de la Cueva Diglett.',"Está dormido en la salida este de Ciudad Carmín. Sintoniza la Poké Flauta en la radio, con la EXPN Card de Pueblo Lavanda. Nivel 50 y un solo intento: guarda antes. La Heavy Ball es la mejor."],
+['My Own Noble Steed',5,'','Cambia un Gloom por Rapidash en Plateada.',"En una casa de Ciudad Plateada. El Gloom sale de noche en la Ruta 5, o sube un Oddish a nivel 21."],
+['I Hope You’re Stronger Someday',5,'','Último combate con tu rival en Mt. Moon.',"Te espera dentro del Mt. Moon, en Kanto. Lleva seis Pokémon, el mejor a nivel 45. No se puede perder."],
+['Calendar Man',10,'','Habla con los 7 hermanos de la semana y recibe sus objetos.',"Cada hermano sale un solo día de la semana y en un sitio distinto. Da igual el orden y no se pierde ninguno. Recibir el regalo es lo que cuenta.",'w'],
 ['Wow! A Fossil!',5,'','Cambia un Chansey por Aerodactyl en la Ruta 14.','Chansey: Ruta 13, 1%. Paciencia y Repel.'],
 ['Gotta Learn ’em All',25,'','Todas las TM del mapa y las que regalan los personajes.','Son 40. Las de tienda y casino no cuentan.','tm'],
-['Ooh, Piece of Candy - Part 1',10,'','50% de los objetos de Johto y Kanto.','','i'],
+['Ooh, Piece of Candy - Part 1',10,'','50% de los objetos de Johto y Kanto.',"Las Poké Ball que se ven en el suelo. Con lo que recoges al pasar por Johto suele bastar. El mapa las cuenta si las marcas.",'i'],
 ['Ooh, Piece of Candy - Part 2',25,'','100% de los objetos de Johto y Kanto.','El juego marca 142, pero 5 se suman solos al empezar: tú recoges 137.','i'],
 ['I’ll Need My Glasses - Part 1',10,'','50% de los objetos ocultos.','El Itemfinder te lo da un hombre en Iris.','h'],
 ['I’ll Need My Glasses - Part 2',25,'','100% de los objetos ocultos.','Cuentan 82. Otros 5 existen pero no suman; en la lista salen como «no cuenta».','h'],
-['I’ll Become Even Stronger - Part 1',10,'m','Gana al 50% de los entrenadores de Johto.','','tj'],
+['I’ll Become Even Stronger - Part 1',10,'m','Gana al 50% de los entrenadores de Johto.',"Sale solo hacia la mitad de Johto si luchas con todos los que te cruzas.",'tj'],
 ['I’ll Become Even Stronger - Part 2',25,'m','Gana al 100% de los entrenadores de Johto.','Los que se pierden: gimnasios, eventos Rocket y primer viaje del S.S. Aqua.','tj'],
 ['I’ll Become Even Stronger - Part 3',10,'m','Gana a todos los entrenadores de Kanto.','Gimnasios antes del líder y el recluta de la Ruta 24.','tk'],
-['Thanks For the Free Stuff!',10,'','Todos los regalos de la gente de Johto y Kanto.','Son 36.','g'],
+['Thanks For the Free Stuff!',10,'','Todos los regalos de la gente de Johto y Kanto.',"Son 36 regalos de personajes: objetos, MT y MO que se reciben hablando. Los últimos dependen de tener las medallas de Kanto. El mapa los marca en amarillo.",'g'],
 ['Gotta Catch ’em All - Gold',50,'m','Captura todos los Pokémon posibles.','199. No necesitas intercambiar con otra consola.','d']
 ];
 
 window.SUB = {
 u:{t:'Unown', items:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>['u'+l,l]),
-   n:'A-K: puzle de Kabuto · L-R: Omanyte · S-W: Aerodactyl · X-Z: Ho-Oh. La H y la O se confunden: míralos en el modo Unown de la Pokédex.'},
+   n:'De la A a la K, puzle de Kabuto; L a R, Omanyte; S a W, Aerodactyl; X a Z, Ho-Oh. La H y la O se confunden: míralos en el modo Unown de la Pokédex.'},
 b:{t:'Abuelo de Bill', items:[['bL','Lickitung → Everstone'],['bO','Oddish → Leaf Stone'],['bS','Staryu → Water Stone'],['bG','Growlithe → Fire Stone'],['bP','Pichu → Thunderstone']]},
 w:{t:'Hermanos de la semana', items:[['w1','Lunes · Monica, Ruta 40 → Sharp Beak'],['w2','Martes · Tuscany, Ruta 29 → Pink Bow'],['w3','Miércoles · Wesley, Lago Furia → Blackbelt'],['w4','Jueves · Arthur, Ruta 36 → Hard Stone'],['w5','Viernes · Frieda, Ruta 32 → Poison Barb'],['w6','Sábado · Santos, Endrino → Spell Tag'],['w7','Domingo · Sunny, Ruta 37 → Magnet']]}
 };
 
 window.COMBATES = [
-['Falkner','Gimnasio de Malva · Volador',9,'Mareep (Ruta 32, de día) aprende ThunderShock al nv. 9. Onix o Geodude aguantan Gust y Tackle, pero cuidado con Mud-Slap.'],
-['Bugsy','Gimnasio de Azalea · Bicho',16,'Fury Cutter se dobla cada turno: mata a Scyther rápido. Geodude con Rock Throw o Quilava con Ember.'],
-['Whitney','Gimnasio de Trigal · Normal',20,'El combate que más gente repite. Rollout crece cada turno. El Machop hembra del intercambio ignora Attract. Geodude y Onix resisten Rollout.'],
-['Morty','Gimnasio de Iris · Fantasma',25,'Raticate, Furret o Noctowl no reciben daño de Fantasma. Con TM28 Dig pegas ×2. Cura el sueño antes de Dream Eater.'],
-['Chuck','Gimnasio de Orquídea · Lucha',30,'Kadabra arrasa. Poliwrath duerme con Hypnosis y luego clava DynamicPunch con Mind Reader: no le dejes dos turnos.'],
-['Pryce','Gimnasio de Caoba · Hielo',31,'Hazlo antes que Jasmine. Seel y Dewgong usan Rest: pega fuerte y seguido con Ampharos (nv. 30-31). Piloswine: Agua, Fuego o Lucha.'],
-['Jasmine','Gimnasio de Olivo · Acero',35,'Quagsire nv. 35 con Earthquake lo hace solo. Los Magnemite son débiles ×4 a Tierra.'],
-['Clair','Gimnasio de Endrino · Dragón',40,'Ice Punch (Kadabra o Jynx) para los Dragonair; paralizan, lleva Parlyz Heal. A Kingdra desgástala: Hyper Beam la deja un turno parada.'],
-['Will','Alto Mando · Psíquico',0,'Siniestro, Fantasma y Bicho. Cuidado con Lovely Kiss de Jynx.'],
-['Koga','Alto Mando · Veneno',0,'Psíquico, y Fuego para Forretress (débil ×4). Forretress explota.'],
-['Bruno','Alto Mando · Lucha',0,'Psíquico o Volador. Surf para Onix.'],
-['Karen','Alto Mando · Siniestro',0,'Gengar usa Destiny Bond: no lo remates con tu mejor Pokémon en el límite. Fuego para Vileplume, Agua o Tierra para Houndoom.'],
-['Lance','Campeón',0,'Hielo ×4 contra los 3 Dragonite. Eléctrico ×4 contra Gyarados. Todos llevan Hyper Beam.'],
-['Janine','Gimnasio de Fucsia · Veneno',39,'Los Weezing explotan: saca un Fantasma o un Pokémon sacrificable. Psychic para el resto. Venomoth lleva Psychic.'],
-['Brock','Gimnasio de Plateada · Roca',44,'Surf a todo. Kabutops y Omastar son Agua: ahí Planta o Eléctrico. Horn Drill de Rhyhorn mata de un golpe si acierta.'],
-['Lt. Surge','Gimnasio de Carmín · Eléctrico',46,'Quagsire inmune. Los 2 Electrode explotan.'],
-['Erika','Gimnasio de Azulona · Planta',46,'Fuego, Volador o Hielo. Ho-Oh nv. 40 con Sacred Fire. Sunny Day de ella potencia tu Fuego.'],
-['Misty','Gimnasio de Celeste · Agua',47,'Ampharos. Quagsire es inmune a Eléctrico: Giga Drain (TM19) o Razor Leaf.'],
-['Sabrina','Gimnasio de Azafrán · Psíquico',48,'Físicos rápidos y fuertes. Murkrow, Umbreon y Houndoom son inmunes a Psychic.'],
-['Blaine','Islas Espuma · Fuego',50,'Surf. Magcargo es débil ×4 a Agua y a Tierra.'],
-['Blue','Gimnasio de Verde · Variado',58,'Eléctrico para Pidgeot y Gyarados, Surf para Rhydon y Arcanine, Fuego o Hielo para Exeggutor, físico para Alakazam.'],
-['Red','Cima de Mt. Plateado',0,'El más duro. En solitario: Quagsire con Amnesia, Earthquake, Surf e Ice Punch; usa Guard Spec primero, luego Amnesia y X Attack mientras Pikachu no puede dañarle. También lo han hecho con Typhlosion, Nidoking y Lugia.']
+['Falkner','Gimnasio de Malva, Volador',9,"Abre con un Pidgey de nivel 7 y termina con Pidgeotto, que usa Gust y Mud-Slap. Mud-Slap es lo peligroso: te baja la precisión en cada golpe y empiezas a fallar.\n\n[Mareep] a nivel 9 con ThunderShock los tumba en dos golpes cada uno. Si no lo tienes, el Onix de Malva o un [Geodude] resisten todos sus ataques, aunque tardan más."],
+['Bugsy','Gimnasio de Azalea, Bicho',16,"Metapod y Kakuna no hacen casi nada. El combate es [Scyther]. Su Fury Cutter empieza flojo y dobla la fuerza cada turno seguido que acierta, así que al cuarto golpe tumba a cualquiera.\n\nMátalo rápido o rompe la racha. Scyther recibe el cuádruple de los ataques de Roca: [Geodude] con Rock Throw, que aprende al 11, gana en dos golpes. [Quilava] con Ember también va bien."],
+['Whitney','Gimnasio de Trigal, Normal',20,"Miltank tiene Rollout, que dobla su fuerza cada turno durante cinco turnos, Attract, que paraliza de amor a los machos, y Milk Drink para curarse entera. Es rápida y aguanta mucho.\n\nEl [Machop] del cambio lo resuelve: es hembra y pega con Low Kick, que es de Lucha. Súbelo a 18 o 19. Ponle delante un [Geodude] o un [Onix], que resisten Rollout, para gastar los primeros turnos. Clefairy no es problema, salvo que Metronome saque algo raro."],
+['Morty','Gimnasio de Iris, Fantasma',25,"Duerme con Hypnosis y luego Gengar usa Dream Eater, que se cura con tu vida. Curse quita un cuarto de los PS cada turno.\n\nUn Pokémon de tipo Normal es inmune a Lick, a Night Shade y a Shadow Ball. [Raticate], [Furret] o [Noctowl] pueden entrar sin miedo. Enséñales TM28 Dig: los cuatro son también de Veneno y Dig les hace el doble. Lleva varios Awakening."],
+['Chuck','Gimnasio de Orquídea, Lucha',30,"Primeape es directo y cae rápido. Poliwrath es otra cosa: Hypnosis para dormirte, Mind Reader para no fallar y DynamicPunch, que confunde siempre que acierta.\n\nNo le des dos turnos seguidos. [Kadabra] con Psychic o Psybeam gana a los dos. Un Volador también resiste sus golpes de Lucha. [Flaaffy] remata a Poliwrath con Thunder o ThunderPunch."],
+['Pryce','Gimnasio de Caoba, Hielo',31,"Seel y Dewgong pegan poco pero usan Rest y se curan enteros: hay que tumbarlos en dos golpes. [Ampharos], que evoluciona al 30, cumple el tope justo y lo hace.\n\nPiloswine es Hielo y Tierra, así que los ataques eléctricos no le hacen nada. Contra él, Agua, Fuego o Lucha."],
+['Jasmine','Gimnasio de Olivo, Acero',35,"Dos Magnemite que paralizan con Thunder Wave y un Steelix con mucha defensa y poco ataque especial.\n\n[Quagsire] aprende Earthquake a nivel 35, el tope exacto. Es inmune a la electricidad y los Magnemite reciben el cuádruple de Tierra: gana solo. [Quilava] también sirve, pero evoluciona al 36, así que no dejes que suba."],
+['Clair','Gimnasio de Endrino, Dragón',40,"Tres Dragonair casi iguales: los tres paralizan y cada uno lleva un ataque distinto, Surf, Thunderbolt o Ice Beam. Ice Punch o Ice Beam les hace el doble. Lleva Parlyz Heal.\n\n[Kingdra] no tiene ninguna debilidad útil aquí. Smokescreen te hace fallar y Hyper Beam pega muy fuerte, pero lo deja un turno parado: aprovecha ese turno."],
+['Will','Alto Mando, Psíquico',0,"Todos son Psíquicos. Xatu confunde; Jynx duerme con Lovely Kiss y luego congela.\n\nLos ataques de Siniestro, Fantasma y Bicho les hacen el doble. Un Pokémon de tipo Siniestro es inmune a Psychic y a Future Sight. A Jynx y a Exeggutor, fuego."],
+['Koga','Alto Mando, Veneno',0,"Envenena con Toxic y alarga el combate con Double Team y Minimize. Pega fuerte desde el primer turno.\n\nPsychic sirve contra casi todos. Forretress recibe el cuádruple de Fuego y, si lo dejas vivo, usa Explosion. Crobat es muy rápido: Eléctrico o Hielo."],
+['Bruno','Alto Mando, Lucha',0,"Golpes físicos, sin sorpresas. Psychic o cualquier ataque Volador se lleva a cuatro de los cinco. Onix cae con un Surf.\n\nMachamp es el único que puede hacerte daño de verdad, con Cross Chop."],
+['Karen','Alto Mando, Siniestro',0,"Su Gengar lleva Destiny Bond: si lo rematas ese turno, se lleva a tu Pokémon con él. Usa a uno que puedas perder.\n\nUmbreon alarga el combate con Confuse Ray. Fuego para Vileplume, y Agua o Tierra para Houndoom. No saques Psíquicos: casi todo lo suyo es Siniestro."],
+['Lance','Campeón',0,"Tres Dragonite, y todos los suyos saben Hyper Beam. Los Dragonite reciben el cuádruple de Hielo: un solo Ice Punch o Ice Beam suele bastar. Gyarados recibe el cuádruple de Eléctrico.\n\nAerodactyl y Charizard caen con Surf. Guarda la mitad de las curas para él."],
+['Janine','Gimnasio de Fucsia, Veneno',39,"Es el tope más bajo de Kanto, 39, y por eso cuesta. Los dos Weezing usan Explosion cuando les queda poca vida. Saca entonces un Fantasma, que es inmune, o uno que no te importe perder.\n\nPsychic hace el doble a los cinco. [Kadabra] lo aprende al 38. Un [Tentacruel] salvaje de nivel 35 con Surf también basta."],
+['Brock','Gimnasio de Plateada, Roca',44,"Surf gana a Graveler, Rhyhorn y Onix de un golpe. Kabutops y Omastar son de Agua: ahí usa Planta o Eléctrico.\n\nRhyhorn sabe Horn Drill, que tumba de un golpe si acierta. Mátalo el primero."],
+['Lt. Surge','Gimnasio de Carmín, Eléctrico',46,"[Quagsire] con Earthquake es inmune a todos sus ataques eléctricos y gana solo. Los dos Electrode usan Explosion, que sí le hace daño: entra con la vida llena."],
+['Erika','Gimnasio de Azulona, Planta',46,"Sus Pokémon se curan con Giga Drain y Synthesis. El sol que ella misma pone con Sunny Day aumenta tus ataques de Fuego.\n\n[Ho-Oh] a nivel 40 con Sacred Fire la barre. También [Typhlosion], si lo tienes en 46 o menos, o cualquier Volador o Hielo."],
+['Misty','Gimnasio de Celeste, Agua',47,"[Ampharos] gana a Golduck, a Lapras y a Starmie. Quagsire es inmune a la electricidad y solo teme a la Planta, que le hace el cuádruple: Giga Drain (TM19) o Razor Leaf.\n\nStarmie es rápida y se cura con Recover. Si Lapras usa Perish Song, cambia antes de tres turnos."],
+['Sabrina','Gimnasio de Azafrán, Psíquico',48,"Tres Pokémon rápidos que atacan muy bien y defienden muy mal. Los golpes físicos los tumban en uno o dos turnos.\n\n[Umbreon], [Murkrow] y [Houndoom] son inmunes a Psychic, así que solo les queda pegar flojo. [Snorlax] pasa de su tope: tiene nivel 50."],
+['Blaine','Islas Espuma, Fuego',50,"Tres Pokémon de Fuego. Surf hace el doble a todos, y a Magcargo, el cuádruple. El [Snorlax] de Carmín tiene justo nivel 50 y también lo hace si no gana experiencia antes."],
+['Blue','Gimnasio de Verde, Variado',58,"El único de Kanto con equipo variado. Eléctrico para Pidgeot y Gyarados, Surf para Rhydon y Arcanine, Fuego o Hielo para Exeggutor y un golpe físico para Alakazam.\n\nLleva cuatro o cinco Pokémon entre 52 y 58. No ataques con [Lugia]: es nivel 70 y anula el logro."],
+['Red','Cima de Mt. Plateado',0,"El equipo más alto del juego, con un Pikachu a nivel 81. No hay tope, así que sube lo que quieras.\n\nTierra para Pikachu, golpes físicos para Espeon, Lucha para Snorlax y luego los tres iniciales: Fuego o Hielo, Agua o Eléctrico, y Eléctrico o Planta. Snorlax se duerme con Rest y alarga el combate; no gastes ahí los PP buenos."]
 ];
 
 window.EQUIPO = [
-['Cyndaquil → Typhlosion','Inicial','Bugsy, Jasmine, Erika. Puede hacer en solitario la Liga y a Red si lo subes bien.'],
-['Mareep → Ampharos','Ruta 32, de día','Falkner, Poliwrath, Pryce, Misty, Gyarados. Evoluciona al 15 y al 30.'],
-['Abra → Kadabra','Casino, 200 fichas · Ruta 34','Con los puños de hielo, fuego y trueno nada del juego resiste su cobertura. Psychic al nv. 38.'],
-['Wooper → Quagsire','Ruinas Alfa o Cueva Unión, Surf','Jasmine, Surge, Brock y Red. Earthquake al 35, Amnesia al 23.'],
+['Cyndaquil, Typhlosion','Inicial','Bugsy, Jasmine, Erika. Puede hacer en solitario la Liga y a Red si lo subes bien.'],
+['Mareep, Ampharos','Ruta 32, de día','Falkner, Poliwrath, Pryce, Misty, Gyarados. Evoluciona al 15 y al 30.'],
+['Abra, Kadabra','Casino, 200 fichas, Ruta 34','Con los puños de hielo, fuego y trueno nada del juego resiste su cobertura. Psychic al nv. 38.'],
+['Wooper, Quagsire','Ruinas Alfa o Cueva Unión, Surf','Jasmine, Surge, Brock y Red. Earthquake al 35, Amnesia al 23.'],
 ['Gyarados','Magikarp al 20, o el rojo del Lago','Surf, Strength, Whirlpool y Waterfall en un solo hueco.'],
 ['Heracross','Headbutt en Rutas 29-33 y 42-44','Cut, Strength, Rock Smash y Headbutt en un solo hueco.'],
 ['Ho-Oh','Torre Hojalata, nv. 40','Fly, Flash y Sacred Fire. Déjalo en 46 o menos hasta pasar a Erika.'],
@@ -304,11 +151,11 @@ window.TRUCOS = [
 <p>Datos sacados del código del juego:</p>
 <ul><li>Empiezan en la Ruta 42 (Raikou), 37 (Entei) y 38 (Suicune), todos a <b>nv. 40</b>.</li><li>Saltan a una ruta vecina cada vez que cambias de mapa, y alguna vez a una al azar.</li><li>Si estás en la misma ruta, cada encuentro en hierba tiene casi un <b>10%</b> de ser él. Nunca salen en el agua.</li><li>Huyen en su primer turno, salvo que estén dormidos, congelados o atrapados con Mean Look.</li><li>Guardan los PS que les quitas. El sueño no.</li></ul>
 <p><b>Truco del Repel:</b> pon primero un Pokémon de nv. 39 o 40 y usa Repel. Bloquea todo lo que tenga menos nivel que él, así que en las rutas de Johto solo aparecen ellos. Si lo pones a 41 o más, también los bloqueas.</p>
-<p><b>Método:</b> ponte entre Iris y la Ruta 37 o 38. Mira la zona del perro en la Pokédex y cruza el límite hasta que coincidáis. Jynx nv. 39: Lovely Kiss → Mean Look → Ice Punch con cuidado → bolas.</p>
+<p><b>Método:</b> ponte entre Iris y la Ruta 37 o 38. Mira la zona del perro en la Pokédex y cruza el límite hasta que coincidáis. Jynx nv. 39: Lovely Kiss, después Mean Look y al final Ice Punch con cuidado → bolas.</p>
 <p>Los tres saben <b>Roar</b>: si despiertan, pueden acabar el combate aunque estén atrapados. Raikou es más rápido que Jynx: <b>Master Ball para él</b>.</p>`},
 {id:'clonar',t:'Clonar Pokémon y objetos (Master Ball)', b:`
 <p>RetroAchievements permite los glitches del propio juego. Varios comentarios lo recomiendan para tener Master Balls para los perros, Ho-Oh, Lugia y Snorlax.</p>
-<ol><li>Pon la Master Ball a un Pokémon y <b>guarda la partida</b> con él en el equipo.</li><li>Ve al PC de Bill y deposítalo en la caja.</li><li>Elige CHANGE BOX, cambia a otra caja y acepta guardar.</li><li>Reinicia el juego (menú del emulador → Reiniciar) justo cuando desaparece el SÍ/NO y empieza a salir «SAVING…», antes de que se complete la palabra.</li><li>Al cargar, estará en el equipo y en la caja, los dos con su Master Ball.</li></ol>
+<ol><li>Pon la Master Ball a un Pokémon y <b>guarda la partida</b> con él en el equipo.</li><li>Ve al PC de Bill y deposítalo en la caja.</li><li>Elige CHANGE BOX, cambia a otra caja y acepta guardar.</li><li>Reinicia el juego (en el menú del emulador, Reiniciar) justo cuando desaparece el SÍ/NO y empieza a salir «SAVING…», antes de que se complete la palabra.</li><li>Al cargar, estará en el equipo y en la caja, los dos con su Master Ball.</li></ol>
 <p class="al">Interrumpir un guardado puede corromper la partida. Hazlo a velocidad normal, con cajas que ya hayas usado, y prueba antes con un Pokémon cualquiera. Si aparece uno llamado «?????», no guardes.</p>
 <p>Sobre la Pokédex: clonar piedras o iniciales no impide el logro de los 199, pero puede saltar con más capturas (a un jugador le saltó con 205).</p>`},
 {id:'reloj',t:'Cambiar la hora y el día', b:`
@@ -331,7 +178,7 @@ window.TRUCOS = [
 {id:'captura',t:'Capturar mejor en la 2.ª generación', b:`
 <ul><li>Dormido o congelado ayuda. Paralizado, quemado o envenenado <b>no sirve de nada</b>: es un fallo del juego original.</li><li><b>Heavy Ball</b> (Apricorn negro, Ruta 37): suma 40 a Snorlax y 20 a Lugia. Contra Lugia es unas 4 veces mejor que la Ultra Ball. Con Ho-Oh y los perros no suma nada.</li><li>Kurt hace <b>una bola al día</b>: empieza pronto con los Apricorn negros.</li><li>Pokémon que huyen a menudo: Cubone, Quagsire, Teddiursa, Dratini, Dragonair, Heracross, Unown.</li></ul>`},
 {id:'piedras',t:'Piedras y evoluciones especiales', b:`
-<ul><li><b>4 Moon Stone:</b> Nidoqueen, Nidoking, Clefable y Wigglytuff. Una en Cataratas Tohjo, otra que compra mamá y una cada lunes de noche en la Plaza Mt. Moon.</li><li><b>2 Sun Stone:</b> Bellossom y Sunflora. Premio por ganar el concurso de bichos. Un Scyther o Pinsir con muchos PS suele bastar.</li><li><b>1 de cada</b> (Leaf, Water, Fire, Thunder): del abuelo de Bill. Elige una evolución por piedra.</li><li><b>Tyrogue</b> al nv. 20: más Ataque → Hitmonlee, más Defensa → Hitmonchan, igual → Hitmontop. Ajusta con Protein e Iron. Necesitas 3, así que críalo con Ditto.</li></ul>`},
+<ul><li><b>4 Moon Stone:</b> Nidoqueen, Nidoking, Clefable y Wigglytuff. Una en Cataratas Tohjo, otra que compra mamá y una cada lunes de noche en la Plaza Mt. Moon.</li><li><b>2 Sun Stone:</b> Bellossom y Sunflora. Premio por ganar el concurso de bichos. Un Scyther o Pinsir con muchos PS suele bastar.</li><li><b>1 de cada</b> (Leaf, Water, Fire, Thunder): del abuelo de Bill. Elige una evolución por piedra.</li><li><b>Tyrogue</b> al nv. 20: si tiene más Ataque pasa a Hitmonlee, si tiene más Defensa a Hitmonchan y si están igualados a Hitmontop. Ajusta con Protein e Iron. Necesitas 3, así que críalo con Ditto.</li></ul>`},
 {id:'exp',t:'Subir de nivel sin sufrir', b:`
 <ul><li>Alto Mando en bucle con tu principal y <b>Exp. Share</b> en el que quieres evolucionar. Además da mucho dinero.</li><li><b>No cambies nunca un Pokémon con el Exp. Share puesto.</b> Lo lamentan tres jugadores en los comentarios. Si la pierdes, el segundo premio del Lucky Number Show (Torre Radio 1F) es otra.</li><li>Dratini y Dragonair: guardería de la Ruta 34, y sube y baja en el Subterráneo con el turbo.</li><li>Los niveles finales se alargan: lleva siempre en el equipo a alguien que evolucione mientras limpias entrenadores.</li><li>Dragonite y Tyranitar evolucionan al 55. Empieza pronto con Dratini (casino, 2100 fichas).</li></ul>`},
 {id:'glitch',t:'Glitches y curiosidades', b:`
@@ -356,3 +203,5 @@ window.TEMAS=[['Historia y Team Rocket','Casi todos caen solos. Cuidado con la R
 ['Objetos y MT','Se cuentan solos según marcas en los mapas.',[64,65,66,67,63]],
 ['Pokédex','Se cuentan solos según marcas en la Pokédex.',[72,23]]];
 window.LIDER={'Lt. Surge':'lt_surge','Lance':'champion'};
+// Progreso de la ruta anterior, que se marcaba paso a paso: [casillas, etapas de ahora]
+window.ANTES=[[["r0_0","r0_1","r0_2","r0_3","r0_4"],[1]],[["r1_0","r1_1","r1_2","r1_3","r1_4","r1_5","r1_6","r1_7","r1_8"],[2]],[["r2_0","r2_1","r2_2","r2_3","r2_4","r2_5","r2_6"],[3]],[["r3_0","r3_1","r3_2","r3_3","r3_4","r3_5","r3_6"],[4]],[["r4_0","r4_1","r4_2","r4_3","r4_4","r4_5","r4_6","r4_7","r4_8","r4_9"],[5]],[["r5_0","r5_1","r5_2","r5_3","r5_4"],[6]],[["r6_0","r6_1","r6_2","r6_3","r6_4","r6_5","r6_6"],[7]],[["r7_0","r7_1","r7_2","r7_3","r7_4","r7_5","r7_6","r7_7"],[8]],[["r8_0","r8_1","r8_2","r8_3","r8_4","r8_5","r8_6"],[9]],[["r9_0","r9_1","r9_2","r9_3","r9_4","r9_5","r9_6","r9_7","r9_8","r9_9"],[10]],[["r10_0","r10_1","r10_2","r10_3"],[11]],[["r11_0","r11_1","r11_2","r11_3"],[12]],[["r12_0","r12_1","r12_2","r12_3","r12_4","r12_5","r12_6","r12_7"],[13]],[["r13_0","r13_1","r13_2","r13_3","r13_4","r13_5","r13_6","r13_7","r13_8"],[14]],[["r14_0","r14_1","r14_2","r14_3","r14_4","r14_5","r14_6","r14_7","r14_8"],[15]],[["r15_0","r15_1","r15_2","r15_3","r15_4","r15_5","r15_6","r15_7"],[16]]];

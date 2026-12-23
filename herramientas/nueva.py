@@ -70,11 +70,22 @@ def main():
     if d.exists(): sys.exit(f'Ya existe la carpeta {nombre}. Para ponerla al día: --actualizar {nombre}')
     L = logros(j)
     g = {'$ayuda': 'Qué es cada campo: GUIA_JSON.md', 'id': nombre, 'estado': 'borrador', 'ra': int(CAMPO(j, 'ID', 'id') or num), 'titulo': titulo, 'corto': titulo, 'consola': CONSOLA.get(cons, cons), 'frase': 'Pendiente: una frase con lo que trae la guía.', 'portada': '',
-         'tema': {'principal': '#24507a', 'acento': '#f5b52c', 'pixel': True}, 'totales': {'logros': len(L), 'puntos': sum(l['puntos'] for l in L)}, 'obligaARepetir': [],
-         'grupos': [{'id': 'todos', 'titulo': 'Todos los logros', 'texto': ''}], 'logros': L, 'ruta': [{'titulo': 'Antes de empezar', 'img': '', 'pasos': [{'texto': 'Activa el modo hardcore antes de cargar el juego y comprueba que sale el aviso de RetroAchievements.', 'perdible': True}]}],
-         'colecciones': [], 'mapas': [], 'jefes': [], 'mecanicas': [], 'trucos': [], 'fuentes': [f"Logros, puntos y porcentajes: [RetroAchievements](https://retroachievements.org/game/{int(CAMPO(j, 'ID', 'id') or num)})."], 'sinComprobar': []}
+         'tema': {'principal': '#24507a', 'acento': '#f5b52c', 'pixel': True}, 'totales': {'logros': len(L), 'puntos': sum(l['puntos'] for l in L)}, 
+         'grupos': [{'id': 'todos', 'titulo': 'Todos los logros', 'texto': ''}], 'logros': L, 'colecciones': [], 'mapas': [], 'jefes': [], 'fuentes': [f"Logros, puntos y porcentajes: [RetroAchievements](https://retroachievements.org/game/{int(CAMPO(j, 'ID', 'id') or num)})."], 'sinComprobar': []}
     (d / 'img').mkdir(parents=True); (d / 'guia.json').write_text(json.dumps(g, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (d / 'ruta.md').write_text('''# Antes de empezar
+Un párrafo que diga cuántas partidas hacen falta, qué es lo difícil y qué se decide aquí.
+
+## La ROM y el emulador
+Activa el modo hardcore antes de cargar el juego y comprueba que sale el aviso de RetroAchievements.
+
+> Se pierde. Escribe así cada cosa que obligue a repetir, en el sitio de la ruta donde pasa.
+
+## Todo lo que se puede perder
+@ perdibles
+''', encoding='utf-8')
+    (d / 'trucos.md').write_text('# Mecánicas ocultas\nLo que el juego no explica, con el número exacto y cómo se usa.\n', encoding='utf-8')
     t = {k: sum(1 for l in L if l['tipo'] == k) for k in ('progreso', 'final', 'perdible')}
-    print(f"Creada {nombre}/ con {len(L)} logros y {g['totales']['puntos']} puntos ({t['progreso']} de progreso, {t['final']} de final, {t['perdible']} perdibles).\nAhora rellena {nombre}/guia.json, pon las imágenes en {nombre}/img/ y ejecuta herramientas/montar.py.")
+    print(f"Creada {nombre}/ con {len(L)} logros y {g['totales']['puntos']} puntos ({t['progreso']} de progreso, {t['final']} de final, {t['perdible']} perdibles).\nAhora escribe {nombre}/ruta.md y {nombre}/trucos.md, completa {nombre}/guia.json, pon las imágenes en {nombre}/img/ y ejecuta herramientas/montar.py.")
 
 main()

@@ -6,18 +6,19 @@
     python3 herramientas/montar.py --quitar-ids  permite borrar marcas de una guía ya publicada
 
 Cada carpeta con un guia.json es una guía. Hay dos clases:
-  - Con motor común (lo normal): todo está en guia.json y en img/. index.html, datos.js, sw.js y archivos.json se escriben solos.
-  - Con "motor": "propio": la carpeta trae su index.html y su app.js, como las primeras guías de Pokémon.
+  - Con motor común (lo normal): los datos van en guia.json, los textos en ruta.md y trucos.md, y las imágenes en img/. Lo demás se escribe solo.
+  - Con "motor": "propio": la carpeta trae su index.html y su app.js, como las primeras guías de Pokémon. Su ruta.md también se convierte aquí.
 
 Si algo está mal, dice qué y dónde, y no escribe nada.
 """
-import hashlib, json, pathlib, re, struct, sys
+import hashlib, json, pathlib, re, struct, sys, unicodedata
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 COMUN = RAIZ / 'comun'
 TIPOS = ('progreso', 'final', 'perdible', '')
 IMAGENES = ('.webp', '.png', '.gif', '.jpg', '.jpeg', '.svg')
-PROPIOS = ['datos.js', 'contenido.js', 'app.js']
+PROPIOS = ['datos.js', 'contenido.js', 'ruta.js', 'app.js']
+LECTURA = ['../comun/piezas.js', '../comun/panel.js', '../comun/lector.js']
 leer = lambda p: p.read_text(encoding='utf-8')
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 huella = lambda *t: hashlib.sha1('\0'.join(t).encode()).hexdigest()[:8]
@@ -47,7 +48,7 @@ def ajusta(color, fondos, minimo, hacia):
 def tema(t):
     p, a = t['principal'], t['acento']
     N, B = '#0b0c12', '#ffffff'
-    cl = dict(bg=mezcla(p, B, .16), card=mezcla(p, B, .02), card2=mezcla(p, B, .09), line=mezcla(p, B, .32))
+    cl = dict(bg=B, card=B, card2=mezcla(p, B, .07), line=mezcla(p, B, .24))
     os_ = dict(bg=mezcla(p, N, .16), card=mezcla(p, N, .3), card2=mezcla(p, N, .42), line=mezcla(p, '#8a8f9c', .55))
     f1, f2 = [cl[k] for k in ('bg', 'card', 'card2')], [os_[k] for k in ('bg', 'card', 'card2')]
     cl |= dict(ink=ajusta(mezcla(p, N, .35), f1, 9, N), mut=ajusta(mezcla(p, '#5a5f6b', .3), f1, 4.6, N), agua=ajusta(p, f1, 4.6, N), rail=ajusta(p, [B], 5.5, N))
@@ -74,6 +75,11 @@ def medida(p):
             w, h = struct.unpack('<HH', b[26:30])
             return w & 0x3fff, h & 0x3fff
     return None
+
+
+# ---------- textos: ruta.md y trucos.md son etapas o artículos que empiezan por «# »
+def etapas(t):
+    return [x.strip() for x in re.split(r'^(?=# )', t, flags=re.M) if x.startswith('# ')]
 
 
 # ---------- comprobación
@@ -107,7 +113,9 @@ def comprueba(d, g, F, quitar):
     for k in ('principal', 'acento'):
         try: rgb(t.get(k))
         except ValueError as e: F.mal(f'tema.{k}: {e}')
-    L = pide(g, 'logros', 'guia.json', list); R = pide(g, 'ruta', 'guia.json', list)
+    L = pide(g, 'logros', 'guia.json', list)
+    R, T = (etapas(leer(d / n)) if (d / n).is_file() else [] for n in ('ruta.md', 'trucos.md'))
+    if not R: F.mal('falta ruta.md, o ninguna línea empieza por «# »: cada etapa empieza así')
     for k in ('grupos', 'fuentes'): g.setdefault(k, [])
     ids = unico([l.get('id') for l in L], 'logros'); grupos = unico([x.get('id') for x in g['grupos']], 'grupos')
     cols = g.get('colecciones') or []; cid = unico([c.get('id') for c in cols], 'colecciones')
@@ -140,47 +148,49 @@ def comprueba(d, g, F, quitar):
         for p in m['puntos']:
             if p.get('item') not in items: F.mal(f"{q}: el punto «{p.get('item')}» no es de ninguna colección (se escribe coleccion-id)")
             if not all(isinstance(p.get(k), (int, float)) for k in 'xy') or not (0 <= p['x'] <= m.get('ancho', 9e9) and 0 <= p['y'] <= m.get('alto', 9e9)): F.mal(f"{q}: el punto «{p.get('item')}» cae fuera de la imagen")
-    vistos, citados = [], set()
-    for n, e in enumerate(R, 1):
-        q = f'ruta, etapa {n}'; pide(e, 'titulo', q); imagen(e.get('img'), q)
-        for j, p in enumerate(pide(e, 'pasos', q, list), 1):
-            r = f'{q}, paso {j}'
-            if p.get('logro'):
-                if p['logro'] in citados: F.mal(f"{r}: el logro {p['logro']} ya es la casilla de otro paso. Aquí ponlo en «logros»")
-            else:
-                pide(p, 'texto', r)
-                if not p.get('id'):  # id fijo: así se puede reordenar o corregir un paso sin perder la marca
-                    b = huella(e.get('titulo', ''), p.get('texto', ''))[:6]
-                    while b in vistos: b = huella(b)[:6]
-                    p['id'] = b
-                vistos.append(p['id'])
-            for a in [p.get('logro')] + (p.get('logros') or []):
-                if a and a not in ids: F.mal(f'{r}: el logro {a} no existe')
-                if a: citados.add(a)
-            if p.get('mapa') and p['mapa'] not in mapas: F.mal(f"{r}: el mapa «{p['mapa']}» no existe")
-    unico(vistos, 'pasos de la ruta')
+    # textos: que cada «logro», [cosa], @ jefe y mapa exista de verdad
+    llano = lambda t: re.sub(r'[^a-z0-9?!♀♂]', '', unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode() if t.isascii() is False else t.lower())
+    tit = {llano(l.get('titulo', '')): l['id'] for l in L if l.get('id')}; citados = set()
+    cosas = {llano(i.get('nombre', '')) for c in cols for i in c.get('items') or []} | {llano(j.get('nombre', '')) for j in g.get('jefes') or []} | {llano(m.get('titulo', '')) for m in g.get('mapas') or []}
+    jefes = {llano(j.get('nombre', '')): j for j in g.get('jefes') or []}
+    for nombre, textos in (('ruta.md', R), ('trucos.md', T)):
+        for n, t in enumerate(textos, 1):
+            q = f"{nombre}, «{t.splitlines()[0][2:]}»"
+            for a, x in re.findall(r'([«‹])([^»›]+)[»›]', t):
+                k = tit.get(llano(x)) or next((v for u, v in tit.items() if u.startswith(llano(x))), None)
+                if not k: F.mal(f'{q}: no hay ningún logro que se llame «{x}». Para citar otra cosa usa “comillas así”')
+                elif a == '«': citados.add(k)
+            for x in re.findall(r'\[([^\]]+)\](?!\()', re.sub(r'[«‹][^»›]+[»›]', '', t)):
+                if llano(x.split('|')[-1]) not in cosas: F.mal(f'{q}: [{x}] no es ningún objeto, jefe ni mapa de la guía')
+            for l in t.splitlines():
+                if l.startswith('@ ') and l != '@ perdibles':
+                    if llano(l[2:]) not in jefes: F.mal(f'{q}: no hay ningún jefe que se llame «{l[2:]}»')
+                    else: citados |= set(jefes[llano(l[2:])].get('logros') or [])
+                if nombre == 'ruta.md' and l.startswith('## ') and '|' in l:
+                    for m in l.split('|', 1)[1].split(','):
+                        if m.strip().lstrip('-') not in mapas: F.mal(f"{q}: el mapa «{m.strip()}» no existe (en «{l[3:]}»)")
     for j in g.get('jefes') or []:
         q = f"jefe {j.get('nombre')}"; pide(j, 'id', q); pide(j, 'nombre', q); imagen(j.get('img'), q)
         for a in j.get('logros') or []:
             if a not in ids: F.mal(f'{q}: el logro {a} no existe')
-            citados.add(a)
     jid = unico([j.get('id') for j in g.get('jefes') or []], 'jefes')
-    for k in ('mecanicas', 'trucos'):
-        for x in g.get(k) or []: pide(x, 'titulo', k); pide(x, 'texto', k)
     # contenido que falta: en borrador se avisa; publicada, no se deja pasar
     falta = F.mal if publicada else F.ojo
-    if not g.get('mecanicas'): falta('sin «mecanicas» ocultas')
+    if not any('ecánicas ocultas' in t.splitlines()[0] for t in T): falta('trucos.md no tiene el artículo «# Mecánicas ocultas»')
+    corta = [t.splitlines()[0][2:] for t in R if len(t) < 700]
+    if corta: F.ojo(f"etapas muy cortas para una guía que se lee: {', '.join(corta[:5])}")
     if not g['fuentes']: falta('sin «fuentes»')
     n = sum(1 for l in L if not l.get('como'))
     if n: falta(f'{n} logros sin explicar cómo se hacen («como»)')
     if ids - citados: F.ojo(f'{len(ids - citados)} logros no salen en ningún paso de la ruta')
     if publicada and not tot: F.mal('faltan los «totales» de RetroAchievements para comprobar que no falta ningún logro')
     # marcas que tenía la versión anterior y ahora no están: alguien perdería progreso
-    todas = {f'a{i}' for i in ids} | {f'r-{i}' for i in vistos} | items | {f'j-{i}' for i in jid}
+    todas = {f'a{i}' for i in ids} | items | {f'j-{i}' for i in jid}
     viejo = d / 'archivos.json'
     if viejo.is_file() and not quitar:
         perdidas = set(json.loads(leer(viejo)).get('ids', [])) - todas
         if perdidas and publicada: F.mal(f"desaparecen {len(perdidas)} marcas que ya se podían haber tocado: {', '.join(sorted(perdidas)[:6])}. Recupera esos id, o usa --quitar-ids si es a propósito")
+    g['ruta'], g['trucos'] = R, T
     return sorted(todas)
 
 
@@ -198,13 +208,14 @@ PAGINA = '''<!DOCTYPE html>
 <style>[data-juego="{id}"]{{{tema}}}</style>
 </head>
 <body>
-<nav class="rail" aria-label="Secciones"></nav>
-<header class="hud"><h1>{corto}</h1></header>
+<header class="hud"><h1>{corto}</h1><nav class="rail" aria-label="Secciones"></nav></header>
 <main></main>
 <script src="datos.js"></script>
+<script src="../comun/piezas.js"></script>
+<script src="../comun/panel.js"></script>
+<script src="../comun/lector.js"></script>
 <script src="../comun/motor.js"></script>
 <script src="../comun/descarga.js"></script>
-<script src="../comun/panel.js"></script>
 </body>
 </html>
 '''
@@ -232,7 +243,8 @@ html_ = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&
 def main():
     solo, quitar = '--comprobar' in sys.argv, '--quitar-ids' in sys.argv
     salida, fichas, claves, errores = {}, [], {}, 0
-    css, panel, motor, desc = (leer(COMUN / n) for n in ('base.css', 'panel.js', 'motor.js', 'descarga.js'))
+    css, motor, desc = (leer(COMUN / n) for n in ('base.css', 'motor.js', 'descarga.js'))
+    panel = ''.join(leer(COMUN / n) for n in ('piezas.js', 'panel.js', 'lector.js', 'pokemon.js'))
     fondos = sorted(set(re.findall(r'url\((img/[^)]+)\)', css)))
     temas = []
     for f in sorted(RAIZ.glob('*/guia.json')):
@@ -263,15 +275,16 @@ def main():
         peso = str([(d / i).stat().st_size for i in imgs])
         if propio:
             pts, corto = g['puntos'], g['titulo']
-            enlaces = ['../comun/base.css', *PROPIOS, '../comun/descarga.js', '../comun/panel.js']
+            enlaces = ['../comun/base.css', *PROPIOS, *LECTURA, *( [] if gid == 'pmd' else ['../comun/pokemon.js']), '../comun/descarga.js']
             pag = sin_v(leer(d / 'index.html'))
-            if '../comun/descarga.js' not in pag: pag = pag.replace('<script src="../comun/panel.js">', '<script src="../comun/descarga.js"></script>\n<script src="../comun/panel.js">')
-            cont = ''.join(leer(d / n) for n in PROPIOS)
+            salida[d / 'ruta.js'] = '// Escrito por herramientas/montar.py a partir de ruta.md. No se edita a mano.\nwindow.RUTA=' + js(etapas(leer(d / 'ruta.md'))) + ';\n'
+            cont = ''.join(salida.get(d / n) or leer(d / n) for n in PROPIOS)
         else:
-            if json.dumps(g, ensure_ascii=False) != antes: salida[f] = json.dumps(g, ensure_ascii=False, indent=1) + '\n'
+            limpio = {k: v for k, v in g.items() if k not in ('ruta', 'trucos')}
+            if json.dumps(limpio, ensure_ascii=False) != antes: salida[f] = json.dumps(limpio, ensure_ascii=False, indent=1) + '\n'
             t = g['tema']; tm = tema(t)
             pts, corto = {f"a{l['id']}": l['puntos'] for l in g['logros']}, g.get('corto') or g['titulo']
-            enlaces = ['../comun/base.css', 'datos.js', '../comun/motor.js', '../comun/descarga.js', '../comun/panel.js']
+            enlaces = ['../comun/base.css', 'datos.js', '../comun/piezas.js', '../comun/panel.js', '../comun/lector.js', '../comun/motor.js', '../comun/descarga.js']
             pag = PAGINA.format(id=gid, titulo=html_(g['titulo']), corto=html_(corto), desc=html_(f"Guía interactiva en español para los {len(pts)} logros de {g['titulo']} en RetroAchievements. {g['frase']}"),
                                 robots='' if g['estado'] == 'publicada' else '\n<meta name="robots" content="noindex">', color=ajusta(t['principal'], ['#ffffff'], 5.5, '#0b0c12'), tema=tm)
             cont = salida[d / 'datos.js'] = '// Escrito por herramientas/montar.py a partir de guia.json. No se edita a mano.\nwindow.DATOS=' + js({k: v for k, v in g.items() if k not in ('totales', 'estado', '$ayuda')}) + ';\n'

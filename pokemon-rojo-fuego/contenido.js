@@ -3,25 +3,25 @@
 window.LOGROS=[
 ['I Choose You!',1,'m','Gana a tu rival en el laboratorio de Oak.','Es el primer combate y solo hay un intento. Si pierdes, la historia sigue y el logro no vuelve. Guarda antes de salir del laboratorio. Coge la Potion del PC de tu cuarto y no uses movimientos que bajan características: solo atacar.','',''],
 ['Champ In The Making!',5,'m','Gana el combate opcional contra tu rival en la Ruta 22.','Al oeste de Ciudad Verde, cuando ya tienes la Pokédex. Sale hasta que te lo encuentras en el puente de Ciudad Celeste. Lo mejor es hacerlo antes de Brock. Lleva un Pidgey a nv. 9 y su inicial a nv. 9.','','Un Pikachu del Bosque Verde con Thunder Shock lo resuelve casi solo, sobre todo si él lleva Squirtle. Varios avisan de no pasarse entrenando aquí: luego Brock pide nv. 14 como mucho. Hay quien cuenta que no le saltó a la primera.'],
-['The Rock-Solid Trainer!',5,'p','Vence a Brock y consigue la Boulder Badge.','Cae solo con el siguiente.','',''],
+['The Rock-Solid Trainer!',5,'p','Vence a Brock y consigue la Boulder Badge.',"Salta con la medalla, aunque no cumplas el tope. No se puede perder.",'',''],
 ['A Rocky Battle',10,'m','Vence a Brock en modo SET con 2 Pokémon o menos, a nv. 14 o menos.','Pon OPTION, BATTLE STYLE, SET. Deja en el PC al resto. Si un Pokémon llega a nv. 15 durante el combate, se pierde.','','Es el logro que más gente falla, y casi siempre por dos motivos: no haber cambiado a SET en las opciones o subir de nivel a mitad del combate. Un Bulbasaur a nv. 14 sube al caer el primer Geodude. La receta que más se repite es un Mankey a nv. 10 u 11, solo, con Low Kick.'],
 ['Always Plodding Behind',5,'','Vence a tu rival en Ciudad Celeste.','Está al norte, justo antes del puente. Cúrate antes de subir.','',''],
-['The Tomboyish Mermaid!',5,'p','Vence a Misty y consigue la Cascade Badge.','Cae solo con el siguiente.','',''],
+['The Tomboyish Mermaid!',5,'p','Vence a Misty y consigue la Cascade Badge.',"Salta con la medalla, aunque no cumplas el tope. No se puede perder.",'',''],
 ['Stealing the Star',10,'m','Vence a Misty en modo SET con 2 Pokémon o menos, a nv. 21 o menos.','Starmie a nv. 21 es el muro: pega fuerte, es rápida y aguanta. Duérmela o siembra Leech Seed.','','Un jugador cuenta que ni este ni el de la medalla le saltaron hasta vencer antes al rival del puente: hazlo en ese orden. Equipos que funcionaron: Butterfree con Sleep Powder y Pikachu; Oddish solo a nv. 19 con Sleep Powder y Absorb; Ivysaur con Leech Seed. Con Charmander no confíes en Charmeleon.'],
 ['Smell Ya Later!',5,'','Vence a tu rival en el S.S. Anne.','Te espera en la 2F, delante del camarote del capitán. No se puede saltar si quieres HM01.','',''],
-['The Lightning American!',5,'p','Vence a Lt. Surge y consigue la Thunder Badge.','Cae solo con el siguiente.','',''],
+['The Lightning American!',5,'p','Vence a Lt. Surge y consigue la Thunder Badge.',"Salta con la medalla. Para entrar en el gimnasio hace falta Cut, que te da el capitán del S.S. Anne.",'',''],
 ['Dodging Thunderbolts',10,'m','Vence a Lt. Surge en modo SET con 3 Pokémon o menos, a nv. 24 o menos.','Uno de los tres huecos lo ocupa quien corte el árbol de la entrada. Un tipo Tierra anula sus ataques eléctricos.','','Un Diglett a nv. 22 con Dig o Magnitude limpia el gimnasio entero: se captura en su cueva, al este de la ciudad. También Geodude con Magnitude. Lo difícil es no pasarse de nivel en el S.S. Anne: si tu equipo ya sube de 24, captura un Diglett y listo.'],
-['Make Them Faint!',5,'','Vence a tu rival en la Torre Pokémon.','En la 2F, al subir la escalera.','',''],
-['The Nature-Loving Princess!',5,'p','Vence a Erika y consigue la Rainbow Badge.','Cae solo con el siguiente.','',''],
+['Make Them Faint!',5,'','Vence a tu rival en la Torre Pokémon.',"Te espera en la 2F, junto a la escalera. No hace falta el Silph Scope para llegar hasta ahí.",'',''],
+['The Nature-Loving Princess!',5,'p','Vence a Erika y consigue la Rainbow Badge.',"Salta con la medalla. Un árbol tapa la entrada: lleva Cut.",'',''],
 ['Plants are no Problem',10,'m','Vence a Erika en modo SET con 3 Pokémon o menos, a nv. 29 o menos.','Hay que cortar un árbol para entrar, así que uno de los tres sabe Cut. Fuego, Volador, Hielo o Psíquico.','','Con Growlithe evolucionado a Arcanine (la Fire Stone se compra en el centro comercial) basta con Ember a nv. 23 o 25. También valen Pidgeotto, Kadabra o el Farfetch’d del cambio con Fly. Ojo: los Pokémon de intercambio ganan más experiencia y se pasan antes.'],
 ['Rigged Slots',5,'','Acaba con el Team Rocket en Ciudad Azulona.','Guarida bajo el casino: el interruptor está detrás del póster. La Lift Key la suelta el Rocket de la B4F al hablarle dos veces. Termina al ganar a Giovanni.','',''],
-['The Poisonous Ninja Master!',5,'p','Vence a Koga y consigue la Soul Badge.','Cae solo con el siguiente.','',''],
+['The Poisonous Ninja Master!',5,'p','Vence a Koga y consigue la Soul Badge.',"Salta con la medalla. El gimnasio tiene paredes invisibles: ve palpando, o fíjate en las marcas del suelo.",'',''],
 ["Don't Get Poisoned",10,'m','Vence a Koga en modo SET con 4 Pokémon o menos, a nv. 43 o menos.','Psíquico o Tierra. No dejes que Muk acumule Minimize.','','Un Hypno a nv. 36 o 39 lo barre solo, y Kadabra igual. Charizard con Flamethrower o Blastoise con Surf a nv. 36 también. Evita la Calle de Bicis si te preocupa pasarte de nivel.'],
 ["Don't Sweat It!",5,'','Vence a tu rival en Ciudad Azafrán.','En la 7F de Silph S.A. Al ganarle puedes coger el Lapras de al lado.','',''],
 ["One Ball to Catch 'em All",10,'','Acaba con el Team Rocket en Ciudad Azafrán.','Gana a Giovanni en la 11F de Silph S.A. El presidente te da la Master Ball: no la gastes.','',''],
-['The Mistress of Psychic Pokemon!',5,'p','Vence a Sabrina y consigue la Marsh Badge.','Cae solo con el siguiente.','',''],
+['The Mistress of Psychic Pokemon!',5,'p','Vence a Sabrina y consigue la Marsh Badge.',"Salta con la medalla. El gimnasio no abre hasta que echas al Team Rocket de Silph S.A.",'',''],
 ['Her Psychic Powers Are Not Strong Enough',10,'m','Vence a Sabrina en modo SET con 4 Pokémon o menos, a nv. 43 o menos.','Todos sus ataques son especiales y sus Pokémon aguantan mal los golpes físicos.','','Un Snorlax recién capturado a nv. 30 la gana solo con Strength o Shadow Ball, y aprende Body Slam a nv. 33. También Dugtrio, Fearow o Arcanine. No lleves Bicho ni Haunter: Alakazam es más rápido y los tumba de un golpe.'],
-['The Hotheaded Quiz Master!',5,'p','Vence a Blaine y consigue la Volcano Badge.','Cae solo con el siguiente.','',''],
+['The Hotheaded Quiz Master!',5,'p','Vence a Blaine y consigue la Volcano Badge.',"Salta con la medalla. La puerta se abre con la Secret Key, que está en el sótano de la Mansión Pokémon.",'',''],
 ["When You're Hot, You're Hot",10,'m','Vence a Blaine en modo SET con 4 Pokémon o menos, a nv. 47 o menos.','Cualquiera con Surf. Al salir te espera Bill.','','Lapras, Gyarados, Vaporeon u Omastar a nv. 35 o 40 con Surf bastan. Consejo repetido: cuando Bill te invite a las islas, di que no, prepara el equipo y vuelve a hablar con él en el Centro Pokémon. El PC no funciona allí hasta terminar el recado.'],
 ['No Tears, Only Dreams',5,'','Rescata a Lostelle en Isla Tera.','Echa a los moteros, cruza el Puente Unión y ve al fondo del Bosque Baya. Vence al Hypno salvaje a nv. 30. Después devuélvela a su padre en Isla Secunda.','','Guarda antes del Hypno. Si al volver con su padre no ha saltado, reinicia el juego del todo, no con un estado guardado, y repite el combate.'],
 ['The Self-Proclaimed Strongest Trainer!',5,'p','Vence a Giovanni y consigue la Earth Badge.','El gimnasio de Ciudad Verde abre con siete medallas. Cae solo con el siguiente.','',''],
@@ -33,7 +33,7 @@ window.LOGROS=[
 ['Resort Gorgeous',5,'','Rescata a Selphy en la Cueva Perdida, en Isla Inta.','Camino desde la primera sala: derecha, arriba, abajo, abajo, derecha, izquierda, abajo, derecha, arriba. Al final lucha contigo.','','El número de rocas de cada sala es una hora de reloj: 3 es el este, 6 el sur, 9 el oeste y 12 el norte. Si vuelves después, hay un Silk Scarf en la última sala.'],
 ['Blasting Off Again',5,'','Acaba con el Team Rocket en el Almacén de Isla Inta.','La puerta pide dos contraseñas. La primera la oyes en el Monte Ascuas y la segunda en la Cueva Punteada. Dentro, esquiva las flechas hasta el científico Gideon.','',''],
 ['The Real Champ II',25,'','Vuelve más fuerte y gana la Liga otra vez.','Es la segunda ronda, con equipos unos doce niveles más altos. Se activa al entregar el Rubí y el Zafiro a Celio.','',''],
-['The True Solo Master',25,'','Gana la segunda ronda de la Liga con un solo Pokémon en el equipo.','Saca este y el anterior a la vez.','','Mewtwo con objetos X es lo más cómodo. Otros que funcionaron: Jynx a nv. 70 o 92 con Lovely Kiss, Dragonite a nv. 76, Zapdos a nv. 76 (los Steelix se hacen largos), Vaporeon a nv. 75. Sube Velocidad y ataque hasta el máximo con X Speed y X Attack o X Special en el primer rival débil. El Aerodactyl de Lance suele salir antes: aguanta un golpe.'],
+['The True Solo Master',25,'','Gana la segunda ronda de la Liga con un solo Pokémon en el equipo.',"Pide lo mismo que «Solo Mastery», pero con los equipos reforzados. Si vas con uno solo, saltan a la vez este y el de ganar la segunda ronda.",'','Mewtwo con objetos X es lo más cómodo. Otros que funcionaron: Jynx a nv. 70 o 92 con Lovely Kiss, Dragonite a nv. 76, Zapdos a nv. 76 (los Steelix se hacen largos), Vaporeon a nv. 75. Sube Velocidad y ataque hasta el máximo con X Speed y X Attack o X Special en el primer rival débil. El Aerodactyl de Lance suele salir antes: aguanta un golpe.'],
 ['Psyched!',10,'m','Captura a Mewtwo.','Cueva Celeste, B1F. Se abre al entregar el Rubí y el Zafiro. Guarda delante.','','Truco de los comentarios: alarga el combate y usa Timer Ball. Según el código, a los 30 turnos captura cuatro veces mejor que una Poké Ball. Cuidado: si se queda sin PP se debilita solo con Struggle. Un Tyranitar a nv. 55 aguanta sus Psychic y además te hace falta para la Pokédex.'],
 ['One at a Time',5,'','Completa el reto individual (Single) de la Torre Desafío.','Los rivales van siempre al nivel de tu Pokémon más alto. Puedes bajar a curarte y a guardar entre planta y planta.','tt','Dos formas. Con nivel bajo: Jolteon a nv. 5 con Thunderbolt y un Vaporeon con Surf, criando Eevee, o el Electrode de Isla Canela con Sonic Boom. Con nivel alto: Mewtwo solo con Psychic, Ice Beam, Thunderbolt y Recover pasó los cuatro retos.'],
 ['Seeing Double',5,'','Completa el reto doble (Double) de la Torre Desafío.','Combates de dos contra dos. Vale el mismo equipo.','','Los equipos de Jolteon y Vaporeon a nv. 5 sirven igual aquí.'],
@@ -54,7 +54,7 @@ window.LOGROS=[
 ['Sleeping Roadblock',5,'m','Captura un Snorlax en la Ruta 12 o en la 16.','Hay dos oportunidades. Guarda antes de tocar la Poké Flute. Nv. 30.','','Paralízalo o duérmelo y tira Great Balls con la vida en amarillo o rojo: a muchos les bastan dos o tres. Al irse deja unas Leftovers ocultas en su casilla, que solo salen con el Itemfinder.'],
 ['Young King for a Young Queen',3,'','Cambia un Nidorino por una Nidorina en la Ruta 11.','En la 2F del control entre las Rutas 11 y 12.','',''],
 ['Karate Master',5,'','Vence al jefe del Dojo de Ciudad Azafrán.','Al lado del gimnasio de Sabrina. Después eliges Hitmonlee o Hitmonchan.','',''],
-['The Transporter',3,'','Consigue el Lapras de Silph S.A. tras ganar al rival.','En la 7F. Lleva un hueco libre.','','Lo llaman el mejor regalo del set: vale para Blaine, Giovanni y la Liga en solitario.'],
+['The Transporter',3,'','Consigue el Lapras de Silph S.A. tras ganar al rival.',"Te lo da el empleado que está al lado del rival, en la 7F. Lleva un hueco libre en el equipo o irá al PC.",'','Lo llaman el mejor regalo del set: vale para Blaine, Giovanni y la Liga en solitario.'],
 ['Long Lick of the Tongue',3,'','Cambia un Golduck por un Lickitung entre la Ruta 18 y Ciudad Fucsia.','En la 2F del control. Psyduck sale con Surf en casi cualquier agua dulce y evoluciona a nv. 33. Golduck sale también en las Islas Espuma.','',''],
 ['Tangled Mess',3,'','Cambia un Venonat por un Tangela en Isla Canela.','Salón del laboratorio. El Venonat sale en las Rutas 12 a 15 y en el Safari.','',''],
 ['The Spherical Electric Type',3,'','Cambia un Raichu por un Electrode en Isla Canela.','Salón del laboratorio. Usa un Pikachu del Bosque Verde a nv. 3 con una Thunder Stone: recibirás un Electrode a nv. 3, perfecto para la Torre Desafío.','','Varios se arrepienten de haberlo cambiado con un Raichu alto: el Electrode llega al mismo nivel.'],
@@ -77,113 +77,15 @@ window.TEMAS=[['El rival','Los dos primeros se pierden para siempre. El resto te
 ['Pokédex','Se cuenta solo según marcas en la Pokédex.',[61]]];
 // Líderes: [nombre, sitio, nivel máximo, Pokémon como mucho, qué hacer, id del combate, equipos que han funcionado según los comentarios]
 window.LIDERES=[
-['Brock','Ciudad Plateada',14,2,'Geodude y Onix son débiles a Agua, Planta y Lucha. Su Rock Tomb hace mucho daño a Charmander, Pidgey y Butterfree.','t414','Mankey nv. 10 u 11 solo, con Low Kick. Bulbasaur nv. 10 solo.'],
-['Misty','Ciudad Celeste',21,2,'Starmie usa Water Pulse, que puede confundir, y Recover. Dormirla lo cambia todo.','t415','Butterfree nv. 20 y Pikachu nv. 13 a 21. Oddish nv. 19 solo. Ivysaur con Leech Seed. Gyarados con Bite.'],
-['Lt. Surge','Ciudad Carmín',24,3,'Voltorb, Pikachu y Raichu. El Shock Wave nunca falla, pero a un tipo Tierra no le hace nada.','t416','Diglett nv. 22 solo, con Dig y Magnitude. Geodude nv. 23. Nidoking con Dig.'],
-['Erika','Ciudad Azulona',29,3,'Cuidado con Sleep Powder y Stun Spore: lleva Awakening y Parlyz Heal.','t417','Arcanine nv. 23 a 25 con Ember. Pidgeotto nv. 27. Kadabra nv. 27 con Psybeam.'],
-['Koga','Ciudad Fucsia',43,4,'Los Koffing pueden explotar. Toxic obliga a acabar rápido.','t418','Hypno nv. 36 a 39 solo. Charizard nv. 36 con Flamethrower. Kadabra con Calm Mind.'],
-['Sabrina','Ciudad Azafrán',43,4,'Sube Calm Mind: no le des turnos. Ataca por lo físico.','t420','Snorlax nv. 30 a 38 solo. Dugtrio nv. 39 con Earthquake. Fearow nv. 38.'],
-['Blaine','Isla Canela',47,4,'La Secret Key está en el sótano de la Mansión Pokémon. Surf gana a los cuatro.','t419','Lapras nv. 37, Gyarados nv. 37, Vaporeon nv. 37 u Omastar nv. 40, todos con Surf.'],
-['Giovanni','Ciudad Verde',50,5,'Todos de Tierra. Agua, Hielo o Planta.','t350','Lapras nv. 42 a 44 con Surf. Jynx nv. 46 con Ice Punch y Psychic.']];
+['Brock','Ciudad Plateada',14,2,"Son dos Pokémon de Roca y Tierra: Geodude a 12 y Onix a 14. Los de Agua y Planta les hacen el cuádruple, y los de Lucha el doble. Onix tiene mucha defensa física y casi ninguna especial. Su Rock Tomb hace mucho daño a Charmander, a Pidgey y a Butterfree, y además te quita velocidad.\n\n[Mankey] con Low Kick lo hace solo. Un [Bulbasaur] a 10 también, pero si entra a 14 sube al caer Geodude y se pasa.",'t414','Mankey nv. 10 u 11 solo, con Low Kick. Bulbasaur nv. 10 solo.'],
+['Misty','Ciudad Celeste',21,2,"Staryu no es problema. [Starmie], a nivel 21, es el muro: es rápida, pega fuerte con Water Pulse, que puede confundirte, y se cura con Recover.\n\nDormirla lo cambia todo. [Oddish] o [Butterfree] con Sleep Powder te dan tres o cuatro turnos gratis. Leech Seed le quita vida aunque se cure. No confíes en Charmeleon: Water Pulse lo tumba.",'t415','Butterfree nv. 20 y Pikachu nv. 13 a 21. Oddish nv. 19 solo. Ivysaur con Leech Seed. Gyarados con Bite.'],
+['Lt. Surge','Ciudad Carmín',24,3,"Voltorb, Pikachu y Raichu. Shock Wave nunca falla, y Double Team hace que tus golpes sí fallen. Pero todo lo que hacen es eléctrico, y a un tipo Tierra no le afecta.\n\nUn [Diglett] a 22 con Dig o Magnitude limpia el gimnasio entero. Si tu equipo ya pasa de 24 después del barco, no pierdas tiempo: déjalo en el PC y ve solo con Diglett y con quien sepa Cut.",'t416','Diglett nv. 22 solo, con Dig y Magnitude. Geodude nv. 23. Nidoking con Dig.'],
+['Erika','Ciudad Azulona',29,3,"Victreebel, Tangela y Vileplume. Se curan con Giga Drain y reparten Sleep Powder, Stun Spore y Poison Powder, así que lleva Awakening y Parlyz Heal.\n\nFuego, Volador, Hielo o Psíquico les hacen el doble. [Arcanine] a 23 o 25 con Ember basta. Los Pokémon de intercambio ganan más experiencia y se pasan antes de 29.",'t417','Arcanine nv. 23 a 25 con Ember. Pidgeotto nv. 27. Kadabra nv. 27 con Psybeam.'],
+['Koga','Ciudad Fucsia',43,4,"Dos Koffing, un Muk y un Weezing. Los Koffing usan Self-Destruct cuando les queda poca vida. Toxic hace más daño cada turno, así que no alargues el combate, y no dejes que Muk use Minimize varias veces: dejarás de acertarle.\n\nPsíquico para todos. [Hypno] a 36 o 39 lo hace solo, y [Kadabra] igual. Koffing y Weezing flotan: los ataques de Tierra no les hacen nada.",'t418','Hypno nv. 36 a 39 solo. Charizard nv. 36 con Flamethrower. Kadabra con Calm Mind.'],
+['Sabrina','Ciudad Azafrán',43,4,"Kadabra, Mr. Mime, Venomoth y Alakazam. Todos atacan por el lado especial y suben con Calm Mind, así que cada turno que les dejas pegan más. A cambio, casi no aguantan golpes físicos.\n\n[Snorlax], capturado a nivel 30, tiene tanta defensa especial que la gana solo con Strength, Shadow Ball o Body Slam. No lleves Bicho ni Haunter: Alakazam es más rápido y los tumba de un golpe.",'t420','Snorlax nv. 30 a 38 solo. Dugtrio nv. 39 con Earthquake. Fearow nv. 38.'],
+['Blaine','Isla Canela',47,4,"Cuatro Pokémon de Fuego, todos con Fire Blast. Surf les hace el doble y no hay más misterio. [Lapras] a 37 aguanta todo.\n\nAl salir del gimnasio aparece Bill. Dile que no hasta que tengas el equipo preparado.",'t419','Lapras nv. 37, Gyarados nv. 37, Vaporeon nv. 37 u Omastar nv. 40, todos con Surf.'],
+['Giovanni','Ciudad Verde',50,5,"Cinco Pokémon de Tierra, y los cinco saben Earthquake. A los dos Rhyhorn, Surf les hace el cuádruple; a los demás, el doble. Hielo también vale para todos menos los Rhyhorn, que reciben daño normal.\n\nEs el más fácil de los ocho: [Lapras] a 42 con Surf lo barre.",'t350','Lapras nv. 42 a 44 con Surf. Jynx nv. 46 con Ice Punch y Psychic.']];
 
-// Ruta: cada paso es [texto, marcas (m = perdible), zona del mapa]
-window.RUTA=[
-{t:'Antes de empezar y Pueblo Paleta',s:[
-['En OPTION pon BATTLE STYLE en SET. Sin eso no salta ninguno de los ocho logros de líder.','m',''],
-['Elige a Charmander si quieres el legendario errante fácil: te saldrá Suicune, el único de los tres que no sabe Roar. Con Bulbasaur el principio es más cómodo, pero saldrá Entei.','','z01'],
-['Coge la Potion del PC de tu cuarto y guarda la partida. Gana al rival en el laboratorio: «I Choose You!». Solo hay un intento.','m','z01'],
-['Ve a la tienda de Ciudad Verde, recoge el paquete y llévaselo a Oak. Te da la Pokédex y 5 Poké Balls. Pide el Town Map a la hermana del rival.','','z01']]},
-{t:'Ciudad Verde, Ruta 22 y Bosque Verde',s:[
-['Captura un Mankey en la Ruta 22: es casi la mitad de lo que sale. Será tu arma contra Brock.','','z02'],
-['Captura también un Pikachu en el Bosque Verde (5%), y guarda otro a nv. 3 en el PC para cambiarlo por el Electrode.','','z03'],
-['Vuelve a la Ruta 22 y camina al oeste: el rival te reta. «Champ In The Making!». Se pierde al encontrarlo en Ciudad Celeste.','m','z02'],
-['Limpia el Bosque Verde con cuidado de no pasar a Mankey de nv. 11.','','z03']]},
-{t:'Ciudad Plateada: Brock',s:[
-['Deja solo a Mankey en el equipo, a nv. 10 u 11. Con Low Kick gana a Geodude y a Onix.','','z04'],
-['Vence a Brock con 2 Pokémon o menos a nv. 14 o menos: «A Rocky Battle» y «The Rock-Solid Trainer!». Guarda antes.','m','z04'],
-['El Old Amber del museo tendrá que esperar a Cut.','','z04']]},
-{t:'Rutas 3 y 4 y Mt. Moon',s:[
-['Captura un Nidoran♂ y un Spearow en la Ruta 3: son para dos cambios.','','z05'],
-['Compra el Magikarp por 500 en el Centro Pokémon de la Ruta 4: «Fishy Scam». Lleva un hueco libre.','','z05'],
-['En la B2F del Mt. Moon gana al último entrenador y coge un fósil: «Lord or Retainer».','','z05'],
-['Busca las setas ocultas de la B1F y la Moon Stone. Ver el mapa.','','z05']]},
-{t:'Ciudad Celeste: rival y Misty',s:[
-['Cúrate y sube hacia el puente: el rival te espera. «Always Plodding Behind». Hazlo antes del gimnasio.','','z06'],
-['Cruza el puente de la Ruta 24, gana al Rocket y ve hasta la casa de Bill: te da el S.S. Ticket.','','z07'],
-['Captura un Abra en la Ruta 24 o 25, y un Oddish si no tienes a quien duerma a Starmie.','','z07'],
-['Vence a Misty con 2 Pokémon o menos a nv. 21 o menos: «Stealing the Star» y «The Tomboyish Mermaid!».','m','z06'],
-['Pasa por la casa asaltada y gana al Rocket: TM28 Dig.','','z06']]},
-{t:'Rutas 5 y 6, Ciudad Carmín y S.S. Anne',s:[
-['Dentro de la vía subterránea, cambia el Nidoran♂: «Baby Prince for a Baby Princess».','','z08'],
-['En Ciudad Carmín: VS Seeker en el Centro Pokémon, Old Rod, Bike Voucher y el cambio del Spearow: «The Far-Fetched Trade».','','z09'],
-['Captura un Diglett en su cueva, al este. Que no pase de nv. 23.','','z11'],
-['Limpia el S.S. Anne entero antes de ver al capitán. Al bajar con HM01 el barco se va con todo lo que quede dentro.','m','z10'],
-['Gana al rival en la 2F: «Smell Ya Later!». Coge HM01 Cut.','m','z10'],
-['Vence a Lt. Surge con 3 Pokémon o menos a nv. 24 o menos: «Dodging Thunderbolts» y «The Lightning American!».','m','z09']]},
-{t:'Vuelta con Cut, Túnel Roca y Pueblo Lavanda',s:[
-['Con Cut, o por la Cueva Diglett: cambia el Abra en la Ruta 2, «The Odd Mime», y pide HM05 Flash al ayudante (10 especies).','','z03'],
-['Entra por detrás al museo de Ciudad Plateada: «An Extinct Flying Type».','','z04'],
-['Cambia el bono por la bici en Ciudad Celeste. Si tienes un Poliwhirl, cámbialo: «Trying Not to Jynx Myself».','','z06'],
-['Cruza la Ruta 9, la 10 y el Túnel Roca (lleva Flash).','','z12'],
-['Sube a la 2F de la Torre Pokémon: el rival, «Make Them Faint!». No puedes seguir sin el Silph Scope.','','z13']]},
-{t:'Ciudad Azulona: Rocket y Erika',s:[
-['Captura un Growlithe en la Ruta 8 o la 7 y compra una Fire Stone en la 4F del centro comercial.','','z14'],
-['Habla con la abuela de la 1F de la Mansión Azulona: te da el Tea, que abre Ciudad Azafrán. Sube por detrás a por Eevee: «Take Your Pick».','','z15'],
-['En la guarida de debajo del casino, coge la Lift Key y gana a Giovanni: «Rigged Slots» y Silph Scope.','','z16'],
-['Vence a Erika con 3 Pokémon o menos a nv. 29 o menos: «Plants are no Problem» y «The Nature-Loving Princess!».','m','z15'],
-['En la azotea del centro comercial, da una bebida de cada a la niña: TM16, TM20 y TM33.','','z15']]},
-{t:'Torre Pokémon y los Snorlax',s:[
-['Sube la torre con el Silph Scope, rescata al Sr. Fuji y recibe la Poké Flute.','','z13'],
-['Guarda y despierta al Snorlax de la Ruta 12 o la 16: «Sleeping Roadblock». Tienes dos intentos, uno en cada ruta.','m','z19'],
-['Coge las Leftovers con el Itemfinder en la casilla donde dormía cada uno.','','z19'],
-['En el control de las Rutas 11 y 12, cambia un Nidorino: «Young King for a Young Queen».','','z11'],
-['Corta el árbol del norte de la Ruta 16: HM02 Fly.','','z20']]},
-{t:'Ciudad Azafrán: Dojo, Silph y Sabrina',s:[
-['Gana al jefe del Dojo: «Karate Master». Elige a Hitmonlee o Hitmonchan; el otro saldrá de un Tyrogue.','','z17'],
-['En Silph S.A., la Card Key está en la 5F. Gana al rival en la 7F, «Don’t Sweat It!», y coge el Lapras: «The Transporter».','','z18'],
-['Gana a Giovanni en la 11F: «One Ball to Catch ’em All». Guarda la Master Ball.','','z18'],
-['Vence a Sabrina con 4 Pokémon o menos a nv. 43 o menos: «Her Psychic Powers Are Not Strong Enough» y «The Mistress of Psychic Pokemon!». Snorlax lo hace solo.','m','z17']]},
-{t:'Ciudad Fucsia: Safari y Koga',s:[
-['Baja por la Calle de Bicis o por las Rutas 12 a 15.','','z19'],
-['En la Zona Safari, llega a la zona oeste: Gold Teeth y la Casa Secreta con HM03 Surf. Cambia los dientes por HM04 Strength.','','z22'],
-['Ya puedes buscar a Chansey: «Lucky Egg». De paso, Scyther, Tauros, Kangaskhan, Dratini y Exeggcute.','','z22'],
-['Vence a Koga con 4 Pokémon o menos a nv. 43 o menos: «Don’t Get Poisoned» y «The Poisonous Ninja Master!».','m','z21'],
-['En el control de la Ruta 18, cambia un Golduck: «Long Lick of the Tongue».','','z20']]},
-{t:'Surf: Zapdos, Articuno e Isla Canela',s:[
-['Con Surf desde la Ruta 10, entra en la Central de Energía y captura a Zapdos: «Zapped». Guarda antes.','m','z25'],
-['En las Islas Espuma, empuja las rocas por los agujeros y captura a Articuno: «Frozen Solid».','m','z24'],
-['Encuentra la Secret Key en el sótano de la Mansión Pokémon.','','z27'],
-['En el laboratorio, cambia un Raichu («The Spherical Electric Type»), un Venonat («Tangled Mess») y, cuando la tengas, una Ponyta («Just Trying to Seel the Deal»). Revive tu fósil y el Old Amber.','','z26'],
-['Vence a Blaine con 4 Pokémon o menos a nv. 47 o menos: «When You’re Hot, You’re Hot» y «The Hotheaded Quiz Master!».','m','z26']]},
-{t:'Islas 1 a 3 con Bill',s:[
-['Dile que no a Bill al salir, prepara el equipo y luego habla con él en el Centro Pokémon.','','z26'],
-['En Isla Prima, HM06 Rock Smash en las aguas termales. Captura una Ponyta en el Camino Candente.','','z31'],
-['Sube con Strength al Monte Ascuas y captura a Moltres: «Molten».','m','z32'],
-['Echa a los moteros de Isla Tera y rescata a Lostelle en el Bosque Baya: «No Tears, Only Dreams». Guarda antes del Hypno.','','z34'],
-['Devuelve a la niña a su padre en Isla Secunda y vuelve con Celio.','','z33']]},
-{t:'Giovanni, Calle Victoria y la Liga',s:[
-['Vence a Giovanni en Ciudad Verde con 5 Pokémon o menos a nv. 50 o menos: «Well Grounded» y «The Self-Proclaimed Strongest Trainer!».','m','z02'],
-['Camino de la Liga, el rival en la Ruta 22: «A Warm-Up!».','','z02'],
-['Cruza la Calle Victoria con Strength.','','z28'],
-['Gana la Liga: «The Real Champ I». Si ya vas con uno solo, sacas dos a la vez.','','z29'],
-['Repite con un solo Pokémon: «Solo Mastery». Hazlo antes de llegar a 60 especies.','m','z29']]},
-{t:'Islas 4 a 7',s:[
-['Con 60 especies, Oak te da la Pokédex Nacional. Ve a Isla Prima y habla con Celio.','','z31'],
-['Entra en la cueva de los Rocket del Monte Ascuas, coge el Rubí y dáselo a Celio: Rainbow Pass.','','z32'],
-['En la Cueva Glaciada coge HM07 Waterfall y ayuda a Lorelei: «Helping Hand».','','z35'],
-['Rescata a Selphy en la Cueva Perdida: «Resort Gorgeous». Derecha, arriba, abajo, abajo, derecha, izquierda, abajo, derecha, arriba.','','z37'],
-['Lleva a Aquarinto un Pokémon con amistad al máximo y un hueco libre: «New and Eggciting Things».','','z36'],
-['Corta la puerta de la Cueva Punteada, en el Valle Ruinas. Agujeros: arriba, izquierda, derecha, abajo.','','z38'],
-['Abre el Almacén Rocket en el Prado de Isla Inta y gana a Gideon: «Blasting Off Again». Te da el Zafiro.','','z36'],
-['Entrega el Zafiro a Celio. Se abre la Cueva Celeste, aparece el perro legendario y la Liga se refuerza.','','z31']]},
-{t:'Final: Mewtwo, el errante, la Torre y los 170',s:[
-['Busca al perro legendario con la Master Ball: «The Legendary Beasts». Tienes el método en Trucos.','m',''],
-['Captura a Mewtwo en la Cueva Celeste: «Psyched!».','m','z30'],
-['Gana la segunda ronda de la Liga con un solo Pokémon: «The Real Champ II» y «The True Solo Master».','','z29'],
-['En Isla Sétima, los cuatro retos de la Torre Desafío: «One at a Time», «Seeing Double», «Half the Pokémon, Thrice the Battles» y «Mix It All Up».','','z39'],
-['Resuelve la Llave Sete para que salgan los Unown.','','z40'],
-['Cría los bebés en Isla Quarta y completa la lista: «Gotta Catch ’em All: FireRed!».','','z35']]}];
-window.CARA=[['p:4'],['p:56','p:25'],['t:leader_brock'],['p:138','p:129'],['t:leader_misty','p:120'],['t:leader_lt_surge','p:50'],['p:122','p:124'],['t:leader_erika','p:58'],['p:143'],['t:leader_sabrina','p:131'],['t:leader_koga','p:113'],['t:leader_blaine','p:145'],['p:146','p:97'],['t:champion_rival','t:leader_giovanni'],['t:elite_four_lorelei','t:lady'],['p:150','p:245']];
 // Un especialista por líder: evita que tu equipo principal se pase de nivel
 window.EQUIPO=[[56,'Mankey','Brock','Ruta 22. Low Kick a nv. 10 u 11.'],[43,'Oddish','Misty','Rutas 5, 6, 24 y 25. Sleep Powder y Absorb.'],[50,'Diglett','Lt. Surge','Cueva Diglett. Dig y Magnitude.'],[59,'Arcanine','Erika','Growlithe de la Ruta 8 y una Fire Stone.'],[97,'Hypno','Koga','Drowzee de la Ruta 11, evoluciona a nv. 26.'],[143,'Snorlax','Sabrina','Ruta 12 o 16. Strength, o Body Slam desde nv. 33.'],[131,'Lapras','Blaine y Giovanni','Regalo en Silph S.A. Surf e Ice Beam.'],[124,'Jynx','La Liga en solitario','Cambio en Ciudad Celeste. Lovely Kiss, Calm Mind, Psychic e Ice Punch.']];
 window.TRUCOS=[
@@ -284,3 +186,5 @@ window.TRUCOS=[
 <li>En modo hardcore no hay estados guardados: guarda dentro del juego delante de cada captura o líder.</li>
 <li>Un comentario del juego avisa de que se le colgó el emulador en los últimos logros y perdió la partida. Copia el archivo .sav de vez en cuando.</li>
 <li>Si un logro no salta, reinicia el juego desde el menú del emulador y repite: a varios les funcionó con Lostelle.</li></ul>`}];
+// Progreso de la ruta anterior, que se marcaba paso a paso: [casillas, etapas de ahora]
+window.ANTES=[[["r0_0","r0_1","r0_2","r0_3"],[1]],[["r1_0","r1_1","r1_2","r1_3"],[2]],[["r2_0","r2_1","r2_2"],[3]],[["r3_0","r3_1","r3_2","r3_3"],[4]],[["r4_0","r4_1","r4_2","r4_3","r4_4"],[5]],[["r5_0","r5_1","r5_2","r5_3","r5_4","r5_5"],[6]],[["r6_0","r6_1","r6_2","r6_3","r6_4"],[7]],[["r7_0","r7_1","r7_2","r7_3","r7_4"],[8]],[["r8_0","r8_1","r8_2","r8_3","r8_4"],[9]],[["r9_0","r9_1","r9_2","r9_3"],[10]],[["r10_0","r10_1","r10_2","r10_3","r10_4"],[11]],[["r11_0","r11_1","r11_2","r11_3","r11_4"],[12]],[["r12_0","r12_1","r12_2","r12_3","r12_4"],[13]],[["r13_0","r13_1","r13_2","r13_3","r13_4"],[14]],[["r14_0","r14_1","r14_2","r14_3","r14_4","r14_5","r14_6","r14_7"],[15]],[["r15_0","r15_1","r15_2","r15_3","r15_4","r15_5"],[16]]];

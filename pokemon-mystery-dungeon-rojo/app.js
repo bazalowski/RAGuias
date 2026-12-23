@@ -57,50 +57,24 @@ function paint(){
 }
 // ---------- navegación
 const SEC=[['ruta','Ruta','flag'],['mazmorras','Mazmorras','stairs'],['logros','Logros','cup'],['amigos','Amigos','heart'],['jefes','Jefes','sword'],['trucos','Trucos','book']];
-const ICO={ // 8x8 en píxeles: cada fila, '.' vacío, letra = color
- flag:['.a......','.abbbb..','.abbbbb.','.abbbb..','.a......','.a......','.a......','aaa.....'],
- stairs:['......aa','......ab','....aaab','....abbb','..aaabbb','..abbbbb','aaabbbbb','abbbbbbb'],
- cup:['aaaaaaaa','abbbbbba','.abbbba.','.abbbba.','..abba..','...aa...','..aaaa..','.aaaaaa.'],
- heart:['.aa..aa.','abbaabba','abbbbbba','abbbbbba','.abbbba.','..abba..','...aa...','........'],
- sword:['......aa','.....aba','....aba.','.a.aba..','..aba...','..aa....','.a..a...','a.......'],
- book:['aaaaaaa.','abbbbbba','abccccba','abbbbbba','abccccba','abbbbbba','aaaaaaaa','.aaaaaa.']};
-const PAL={a:'#fff',b:'#f5c32c',c:'#2b2a5c'};
-const svg=k=>`<svg class="ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${ICO[k].map((r,y)=>[...r].map((c,x)=>c=='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`).join('')).join('')}</svg>`;
-$('.rail').innerHTML=SEC.map(([k,n,i])=>`<a href="#${k}" data-s="${k}">${svg(i)}<span>${n}</span></a>`).join('');
-function show(){const h=location.hash.slice(1)||'ruta',k=SEC.some(s=>s[0]==h)?h:'ruta';for(const [s] of SEC)$('#s-'+s).hidden=s!=k;for(const a of $$('.rail a'))a.toggleAttribute('aria-current',a.dataset.s==k);if(!$('#s-'+k).dataset.ok){R[k]();$('#s-'+k).dataset.ok=1;if(k=='logros')window.GUIA?.trasLogros?.();paint()}}
-addEventListener('hashchange',()=>{show();if(!SK)scrollTo(0,0);SK=false});
+$('.rail').innerHTML=SEC.map(([k,n])=>`<a href="#${k}" data-s="${k}">${n}</a>`).join('');
+function show(){const h=location.hash.slice(1).split('/')[0]||'ruta',k=SEC.some(s=>s[0]==h)?h:'ruta';for(const [s] of SEC)$('#s-'+s).hidden=s!=k;for(const a of $$('.rail a'))a.toggleAttribute('aria-current',a.dataset.s==k);if(k!='ruta'&&!$('#s-'+k).dataset.ok){R[k]();$('#s-'+k).dataset.ok=1;if(k=='logros')window.GUIA?.trasLogros?.();paint()}}
+addEventListener('hashchange',()=>{show();if(!SK&&!/^#ruta/.test(location.hash))scrollTo(0,0);SK=false});
 // ---------- secciones
 const R={};
-R.ruta=()=>{
- let h=`<p class="mut">${window.IMG?'Estás usando la guía descargada.':'<a href="Pokemon_Mystery_Dungeon_Red_100.html" download>Descarga la guía</a> para usarla sin internet.'}</p>
- <div class="card avis"><h2>Lo que te obliga a repetir</h2><ul>
- <li><b>Despedir a un Pokémon</b> de una zona amiga: los 57 logros de zonas piden a todos a la vez.</li>
- <li><b>Dinero encima</b> al entrar en Wish Cave, Joyous Tower o Purity Forest, o al caer: se pierde. Solo cuenta el del banco.</li>
- <li><b>Forever Satisfied...</b> se pierde en cuanto la barriga baja de 92, y <b>No Menu</b> en cuanto pulsas B.</li>
- <li><b>Trekking...</b> pide un compañero que empiece a nivel 5 o menos: guárdate un recluta sin subir.</li>
- <li><b>Los logros de nivel</b> son del líder y del compañero originales. Elige con cabeza al principio.</li></ul></div>`;
- RUTA.forEach((f,i)=>{
-  const ids=[];
-  const rows=f.s.map((s,j)=>{const l=s[2]?LI[s[2]]:null,id=l?l.id:`r${i}_${j}`;ids.push(id);
-   const txt=s[0]||(l?l.d:'');const tg=TAG[s[1]];
-   return `<div class="st">${row(id,esc(txt)+(tg?chip(tg[0],tg[1]):'')+(l?`<small>${esc(l.t)} · ${l.p} pts</small>`:''))}${l?`<div class="xt">${ins(l)}</div>`:''}</div>`}).join('');
-  h+=`<details class="card ph" ${i==0?'open':''}><summary><span class="nf">${i+1}</span><h2>${esc(f.t)}</h2><span class="cnt" data-c="${ids.join(' ')}"></span><div class="bar"><i></i></div></summary><div>${rows}</div></details>`});
- $('#s-ruta').innerHTML=h};
-const F={f:'t',q:'',mf:'t',mq:'',zf:'t',zq:''};
+const LE_={};const F={f:'t',q:'',mf:'t',mq:'',zf:'t',zq:''};
 R.logros=()=>{
- let h=`<div class="sh"><h2>Los ${L.length} logros</h2><p>Toca una insignia para ir a su logro. Marca la casilla cuando te salte.</p></div>
- <div class="vit">${L.map(l=>`<button data-go="${l.id}" data-v="${l.id}" title="${esc(l.t)}">${ins(l)}</button>`).join('')}</div>
+ let h=`<div class="sh"><h2>Los ${L.length} logros</h2><p>Qué pide cada uno y cómo se hace. El porcentaje es el de jugadores que lo tienen.</p></div>
  <div class="tools"><input type="search" id="lq" placeholder="Buscar logro, mazmorra o Pokémon" aria-label="Buscar logro"><div class="seg" role="group" aria-label="Filtro">${[['t','Todos'],['f','Faltan'],['h','Hechos']].map(([k,n])=>`<button class="tg" data-lf="${k}" aria-pressed="${k=='t'}">${n}</button>`).join('')}</div></div>`;
  for(const g in GRUPOS){const ls=L.filter(l=>l.g==g);
   h+=`<section class="lgr" data-g="${g}"><h3>${esc(GRUPOS[g][0])} <span class="cnt" data-c="${ls.map(l=>l.id).join(' ')}"></span></h3><p class="mut">${esc(GRUPOS[g][1])}</p><div class="lg">${ls.map(l=>{
    const mz=l.g!='a'&&l.z?MZ.find(m=>m.k==l.z):null,zn=l.g=='a'?ZN.find(z=>z.n==l.z):null;
-   return `<article class="lo" id="l-${l.id}" data-r="${l.u?l.u<3?0:l.u<10?1:l.u<25?2:3:3}" data-q="${esc(norm(l.t+' '+l.d+' '+l.h+' '+(l.z||'')+(zn?' '+zn.s.join(' '):'')))}"><button class="a" role="checkbox" aria-checked="${on(l.id)}" data-id="${l.id}">${ins(l)}<span><h4>${esc(l.t)}</h4><p class="d">${esc(l.d)}</p></span><span class="bx"></span></button>
-   <div class="sub">${l.h?`<p class="h">${esc(l.h)}</p>`:''}${l.cm?`<p class="cm">${esc(l.cm)}</p>`:''}<div class="mt"><b>${l.p} puntos</b>${l.pc?` <span class="rar" title="Jugadores de RetroAchievements que lo tienen">${l.u<3?'Muy raro':l.u<10?'Raro':l.u<25?'Poco común':'Común'}: lo tiene el ${String(l.pc).replace('.',',')} %</span>`:''}${TIPO[l.k]?chip(TIPO[l.k],l.k=='m'?'m':''):''}${mz?`<a href="#mazmorras" data-maz="${mz.k}">${esc(mz.n)}</a>`:''}${zn?`<a href="#amigos" data-zon="${zid(zn.n)}">${zn.s.length} Pokémon</a>`:''}<a href="https://retroachievements.org/achievement/${l.ra}" target="_blank" rel="noopener">RetroAchievements</a></div></div></article>`}).join('')}</div></section>`}
+   return TX.logro({...l,lid:l.id},ins,{como:l.h?`<p class="h">${esc(l.h)}</p>`:'',jug:l.cm?esc(l.cm.replace(/^Jugadores: /,'')).replace(/^./,c=>c.toUpperCase()):'',mas:(mz?`<a href="#mazmorras" data-maz="${mz.k}">${esc(mz.n)}</a>`:'')+(zn?`<a href="#amigos" data-zon="${zid(zn.n)}">Sus ${zn.s.length} Pokémon</a>`:'')})}).join('')}</div></section>`}
  $('#s-logros').innerHTML=h;
  $('#lq').addEventListener('input',e=>{F.q=norm(e.target.value);filtLog()});
  $$('[data-lf]').forEach(b=>b.addEventListener('click',()=>{F.f=b.dataset.lf;$$('[data-lf]').forEach(x=>x.setAttribute('aria-pressed',x==b));filtLog()}))};
 function filtLog(soft){if(!$('#s-logros').dataset.ok&&!$('#lq'))return;if(soft&&F.f=='t'&&!F.q)return;
- for(const a of $$('.lo')){const id=a.id.slice(2);a.hidden=(F.f=='f'&&on(id))||(F.f=='h'&&!on(id))||(F.q&&!a.dataset.q.includes(F.q))}
+ for(const a of $$('.lo')){const id=a.id.slice(2);a.hidden=(F.f=='f'&&on(id))||(F.f=='h'&&!on(id))||(F.q&&!norm(a.textContent).includes(F.q))}
  for(const s of $$('.lgr'))s.hidden=!$$('.lo',s).some(a=>!a.hidden)}
 const zid=n=>n.replace(/[^A-Za-z0-9]/g,'');
 R.mazmorras=()=>{
@@ -133,26 +107,31 @@ R.jefes=()=>{
  $('#s-jefes').innerHTML=`<div class="sh"><h2>Jefes y legendarios</h2><p>Tipos y qué llevar. En Red Rescue Team los tipos funcionan como en la serie principal.</p></div><div class="cb">${JEFES.map(j=>{const l=LI[j[4]];
   return `<article class="co"><header><div><h3>${esc(j[0])}</h3><p class="mut">${esc(j[1])}</p></div></header><div class="cu"><p>${j[2].split(/, |\//).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}</p><p>${esc(j[3])}</p>${l?`<div class="lr2">${ins(l)}${go(l)}</div>`:''}</div></article>`}).join('')}</div>`};
 R.trucos=()=>{
- $('#s-trucos').innerHTML=TRUCOS.map((t,i)=>`<details class="card"${i<2?' open':''}><summary>${esc(t[0])}</summary><div>${t[1]}</div></details>`).join('')+
- `<details class="card" open><summary>Tu progreso</summary><div>
+ $('#s-trucos').innerHTML=TRUCOS.map(t=>`<section class="lgr"><h2>${esc(t[0])}</h2>${t[1]}</section>`).join('')+
+ `<section class="lgr"><h2>Tu progreso</h2><div>
  <p>Se guarda en este navegador. Para pasarlo a otro dispositivo, guárdalo en un archivo y cárgalo allí.</p>
  <p><button class="btn s" id="bxp">Guardar progreso en un archivo</button> <button class="btn s" id="bim">Cargar archivo</button> <input type="file" id="fim" accept=".json,application/json" hidden></p>
  <p><button class="btn s" id="btm">Cambiar tema claro u oscuro</button></p>
- <p><button class="btn s" id="brs">Borrar todo el progreso</button></p></div></details>
- <details class="card"><summary>Fuentes</summary><div><p>Logros y puntos: <a href="https://retroachievements.org/game/2816" target="_blank" rel="noopener">RetroAchievements</a>. Pisos, reglas, Pokémon de cada piso, probabilidad de reclutar, zonas amigas, sprites y mecánicas: sacados del código del juego (desensamblado <a href="https://github.com/pret/pmd-red" target="_blank" rel="noopener">pret/pmd-red</a>). Insignias y porcentaje de jugadores: RetroAchievements. Consejos marcados como «Jugadores»: comentarios de cada logro en RetroAchievements, resumidos.</p><p>Sin comprobar en el código: el orden de la ruta y algunos textos de cómo se abre cada mazmorra.</p><p class="pq">Guía de fans, gratuita y sin relación con Nintendo, Chunsoft ni RetroAchievements. Las insignias se cargan desde RetroAchievements.</p></div></details>`;
+ <p><button class="btn s" id="brs">Borrar todo el progreso</button></p></div></section>
+ <section class="lgr"><h2>De dónde sale todo</h2><div><p>Logros y puntos: <a href="https://retroachievements.org/game/2816" target="_blank" rel="noopener">RetroAchievements</a>. Pisos, reglas, Pokémon de cada piso, probabilidad de reclutar, zonas amigas, sprites y mecánicas: sacados del código del juego (desensamblado <a href="https://github.com/pret/pmd-red" target="_blank" rel="noopener">pret/pmd-red</a>). Insignias y porcentaje de jugadores: RetroAchievements. Consejos marcados como «Jugadores»: comentarios de cada logro en RetroAchievements, resumidos.</p><p>Sin comprobar en el código: el orden de la ruta y algunos textos de cómo se abre cada mazmorra.</p><p class="pq">Guía de fans, gratuita y sin relación con Nintendo, Chunsoft ni RetroAchievements. Las insignias se cargan desde RetroAchievements.</p></div></section>`;
  $('#bxp').onclick=exp;$('#bim').onclick=()=>$('#fim').click();$('#fim').onchange=imp;
  $('#btm').onclick=()=>{const d=matchMedia('(prefers-color-scheme: dark)').matches;const cur=P.tema||(d?'dark':'light');P.tema=cur=='dark'?'light':'dark';document.documentElement.dataset.theme=P.tema;save()};
  $('#brs').onclick=()=>{if(confirm('¿Borrar todo lo marcado? No se puede deshacer.')){T={};save();paint()}}};
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({T,P})],{type:'application/json'}));a.download='PMD_Red_progreso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function imp(e){const f=(e.target.files||[])[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);for(const k in j.T||{})if(Math.abs(j.T[k])>Math.abs(T[k]||0))T[k]=j.T[k];save();paint();alert('Progreso cargado.')}catch(x){alert('Ese archivo no es un progreso de esta guía.')}});e.target.value=''}
 if(!OK){$('#ns').hidden=false;$('#nsg').onclick=exp;$('#nsc').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=imp;i.click()}}
-if(!$('#s-ruta').dataset.ok){R.ruta();$('#s-ruta').dataset.ok=1}
 show();
-window.GUIA={juego:'pmd',on,save,setTick,P,L,esc,ins,filtra:()=>filtLog(),
- etapas:RUTA.map((f,i)=>({t:f.t,p:f.s.map((s,j)=>{const l=s[2]?LI[s[2]]:null;return {id:l?l.id:`r${i}_${j}`,t:s[0]||(l?l.d:'')}})})),
- filas:[['Mazmorras','mazmorras',MZ.map(m=>'d-'+m.k)],['Reclutados','amigos',[...new Set(ZN.flatMap(z=>z.s.map(sid)))]]],
- cuenta:l=>{const z=l.g=='a'&&ZN.find(z=>z.n==l.z);return z&&z.s.length>1?[cnt(z.s.map(sid)),z.s.length]:null},ver:l=>irLogro(l.id)};
-paint();
+window.GUIA={juego:'pmd',on,save,setTick,P,L,esc,ins,filtra:()=>filtLog()};
+// ---------- la ruta: al lado del texto, la ficha de la mazmorra de la que se habla
+const NP={};for(const n of new Set([...Object.keys(X.SX),...ZN.flatMap(z=>z.s)]))NP[TX.llano(n)]=n;const zonaDe=n=>ZN.find(z=>z.s.includes(n));
+const NMZ=Object.fromEntries(MZ.map(m=>[TX.llano(m.n),m.k])),NZN=Object.fromEntries(ZN.map(z=>[TX.llano(z.n),zid(z.n)]));
+const fichaM=k=>{const m=MZ.find(m=>m.k==k),x=X.MX[k]||{p:[],r:[]};if(!m)return '';return `<section class="fm"><h2>${esc(m.n)}</h2><dl><dt>Pisos</dt><dd>${esc(x.f||m.f)}</dd><dt>Se abre</dt><dd>${esc(m.u)}</dd>${m.c?`<dt>Condiciones</dt><dd>${esc(m.c)}</dd>`:''}${m.b!='—'?`<dt>Al final</dt><dd>${esc(m.b)}</dd>`:''}${x.r.length?`<dt>Reglas</dt><dd>${x.r.map(esc).join('. ')}.</dd>`:''}</dl>${x.p.length?`<h5>Pokémon que salen, en qué pisos y con qué probabilidad se unen</h5><ul>${x.p.map(p=>{const n=p[0].split(' (')[0],z=zonaDe(n);return `<li><button ${z?`data-zon="${zid(z.n)}"`:'disabled'}>${spr(n)}<b>${esc(p[0].replace('(Peak)','(cima)'))}</b><small>${p[1]==p[2]?'Piso '+p[1]:'Pisos '+p[1]+'-'+p[2]}<br>${p[6]==-999?'No se une':p[6]>0?(p[6]/10).toLocaleString('es')+' %':'0 % sin ayuda'}</small></button></li>`}).join('')}</ul>`:''}</section>`};
+const LE=LECTOR({anota:id=>{T[id]=Date.now();save()},L,ins,on,P,save,verLogro:irLogro,bloque:()=>null,datos:l=>l.d.length?`<div class="enm">${l.d.map(fichaM).join('')}</div>`:'',
+ ref:(n,x)=>{const v=TX.llano(n);return NMZ[v]?`<button class="rf" data-maz="${NMZ[v]}">${esc(x)}</button>`:NZN[v]?`<button class="rf" data-zon="${NZN[v]}">${esc(x)}</button>`:NP[v]?(z=>`<button class="rf rp" ${z?`data-zon="${zid(z.n)}"`:''}>${spr(NP[v],'s')}${esc(x)}</button>`)(zonaDe(NP[v])):null},
+ alCambiar:(l,e)=>{const c=$('.lec'),q=l?.d.length?l:e.l.find(l=>l.d.length);c.classList.toggle('solo',!q);if(q&&LE_.k!=q.d.join()){LE_.k=q.d.join();const a=$('.lado');a.innerHTML=q.d.map(fichaM).join('');a.scrollTop=0}},
+ trasDibujar:()=>paint(),leyendo:(e,l)=>{GUIA.leo=[e,l];window.PANEL?.pinta()},pie:window.IMG?'':`<p class="dsc"><a href="#" data-descarga>Descargar la guía entera</a> para usarla sin internet.</p>`});
+GUIA.lector=LE;
+paint();LE.abre();
 if('serviceWorker' in navigator&&location.protocol=='https:'&&!window.IMG)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 

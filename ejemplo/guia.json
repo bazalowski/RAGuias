@@ -17,10 +17,6 @@
   "logros": 8,
   "puntos": 92
  },
- "obligaARepetir": [
-  "**Guardián de piedra:** solo hay un intento de vencerlo sin daño. Guarda antes de entrar.",
-  "**Pasadizo olvidado:** la sala se cierra al vencer al Guardián."
- ],
  "grupos": [
   {
    "id": "historia",
@@ -144,76 +140,6 @@
    "grupo": "retos",
    "como": "Empuja la antorcha de la sala 3.",
    "jugadores": ""
-  }
- ],
- "ruta": [
-  {
-   "titulo": "La entrada",
-   "pasos": [
-    {
-     "texto": "Activa el modo hardcore antes de cargar el juego.",
-     "perdible": true,
-     "id": "162464"
-    },
-    {
-     "logro": 901
-    },
-    {
-     "texto": "Coge la **llave de latón** y las dos primeras gemas.",
-     "logros": [
-      904,
-      905
-     ],
-     "mapa": "cueva",
-     "id": "90f277"
-    }
-   ]
-  },
-  {
-   "titulo": "El Guardián",
-   "pasos": [
-    {
-     "logro": 908,
-     "texto": "Antes del jefe, empuja la antorcha y entra en la sala secreta.",
-     "perdible": true,
-     "mapa": "cueva"
-    },
-    {
-     "texto": "Guarda la partida delante de la puerta.",
-     "perdible": true,
-     "id": "d9c685"
-    },
-    {
-     "logro": 902,
-     "logros": [
-      906
-     ]
-    }
-   ]
-  },
-  {
-   "titulo": "La Reina",
-   "pasos": [
-    {
-     "texto": "Reúne lo que te falte: al entrar ya no puedes volver.",
-     "logros": [
-      904,
-      905
-     ],
-     "mapa": "cueva",
-     "id": "7b3d5a"
-    },
-    {
-     "logro": 903
-    },
-    {
-     "texto": "Segunda vuelta: contrarreloj.",
-     "logros": [
-      907
-     ],
-     "id": "74227a"
-    }
-   ]
   }
  ],
  "colecciones": [
@@ -385,22 +311,6 @@
    "logros": [
     903
    ]
-  }
- ],
- "mecanicas": [
-  {
-   "titulo": "Vida oculta",
-   "texto": "- Cada **8 gemas pequeñas** recuperas un punto de vida, aunque el juego no lo diga."
-  },
-  {
-   "titulo": "Suerte de los cofres",
-   "texto": "- El contenido se decide al **entrar en la sala**, no al abrir. Si no te gusta, sal y vuelve a entrar."
-  }
- ],
- "trucos": [
-  {
-   "titulo": "Botones que nadie explica",
-   "texto": "- **Abajo + salto:** atraviesa plataformas finas.\n- **Start** salta los textos."
   }
  ],
  "fuentes": [
